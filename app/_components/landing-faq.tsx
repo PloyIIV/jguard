@@ -1,0 +1,40 @@
+import Link from "next/link";
+
+const questions = [
+  { question: "ข้อมูลของฉันปลอดภัยแค่ไหน?", answer: "[คำตอบสั้น ๆ ที่ตอบข้อกังวลเรื่องความเป็นส่วนตัวและการเข้ารหัสข้อมูล]" },
+  { question: "[ใช้งานบนอุปกรณ์อะไรได้บ้าง?]", answer: "[คำตอบ]" },
+  { question: "[มีค่าใช้จ่ายอะไรบ้าง?]", answer: "[คำตอบ]" },
+  { question: "[ติดต่อทีมงานได้ทางไหน?]", answer: "[คำตอบ]" },
+];
+
+export function LandingFaq() {
+  return (
+    <section id="faq" className="faq-section">
+      <div className="faq-intro">
+        <h2>คำถามที่พบบ่อย</h2>
+        <p>รวบรวมคำตอบสำหรับคำถามที่พบบ่อยเกี่ยวกับ JGUARD</p>
+        <div className="faq-contact">
+          <div className="faq-contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.6-.8L4 20l.8-4.8a8.5 8.5 0 1 1 16.2-3.7Z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" strokeWidth="2.5"/></svg>
+          </div>
+          <h3>ยังมีคำถามเพิ่มเติม?</h3>
+          <p>ทีมงานพร้อมช่วยตอบคำถามและให้ข้อมูลเพิ่มเติมเกี่ยวกับ JGUARD</p>
+          <div className="faq-contact-action">
+            <Link className="btn-p" href="/contact">ติดต่อเรา <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+      </div>
+      <div className="faq-list">
+        {questions.map(({ question, answer }) => (
+          <details className="faq-item" key={question}>
+            <summary>
+              <span>{question}</span>
+              <svg className="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+            </summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
