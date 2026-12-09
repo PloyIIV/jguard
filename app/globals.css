@@ -442,8 +442,13 @@ html{scroll-padding-top:110px}
 
 .landing-hero{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(20,22,27,.95) 0%,rgba(20,22,27,.82) 52%,rgba(20,22,27,.63) 100%),url('/assets/office-background.jpg') center/cover no-repeat}
 .landing-hero-inner{position:relative;max-width:1320px;height:calc(100svh - 81px);margin:auto;padding-inline:32px 0;display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-rows:minmax(0,1fr);gap:16px;align-items:center}
-.landing-hero-copy{min-width:0;display:flex;flex-direction:column;gap:clamp(12px,3svh,28px)}
-.landing-hero-copy h1{margin:0;font-size:clamp(28px,3.5vw,48px);line-height:1.25;letter-spacing:-.01em}
+.landing-hero-copy{min-width:0;container-type:inline-size;display:flex;flex-direction:column;gap:clamp(12px,3svh,28px)}
+.landing-hero-copy h1{--hero-heading-size:calc(clamp(28px,3.5vw,48px) + 10px);margin:0;font-size:min(var(--hero-heading-size),8.6cqi);line-height:1.25;letter-spacing:-.01em}
+.landing-hero .shiny-cta {
+  --shiny-cta-highlight: #0000a0;
+  --shiny-cta-highlight-subtle: #6666c6;
+  --shiny-cta-bg-subtle: #282867;
+}
 @media (prefers-reduced-motion: reduce) {
   .landing-hero-copy .shiny-text {
     -webkit-text-fill-color: #b5b5b5;
@@ -454,7 +459,7 @@ html{scroll-padding-top:110px}
 .landing-hero-image img{display:block;width:calc(100% - 80px);height:calc(100% - 80px);object-fit:contain;object-position:right bottom}
 @media(max-width:800px){
   .landing-hero-inner{box-sizing:border-box;height:calc(100svh - 69px);grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:clamp(16px,5svh,48px) 20px 0}
-  .landing-hero-copy h1{font-size:clamp(23px,5.9vw,42px)}
+  .landing-hero-copy h1{--hero-heading-size:calc(clamp(23px,5.9vw,42px) + 10px)}
   .landing-hero-copy p{font-size:16px}
   .landing-hero-image{translate:16px}
   .landing-hero-image img{width:calc(100% - 32px);height:calc(100% - 24px);max-width:528px}
@@ -465,7 +470,7 @@ html{scroll-padding-top:110px}
 }
 @media(max-height:480px) and (min-width:560px){
   .landing-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-block:0}
-  .landing-hero-copy h1{font-size:clamp(23px,3.5vw,36px)}
+  .landing-hero-copy h1{--hero-heading-size:calc(clamp(23px,3.5vw,36px) + 10px)}
   .landing-hero-copy p{font-size:15px}
 }
 

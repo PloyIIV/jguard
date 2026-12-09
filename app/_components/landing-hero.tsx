@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import ShinyText from '../../components/ui/ShinyText';
-import SpecularButton from '../../components/ui/SpecularButton';
+import { ShinyButton } from '../../components/ui/shiny-button';
 
 export function LandingHero() {
   return (
@@ -19,23 +19,14 @@ export function LandingHero() {
               trigger="loop"
               direction="right"
               followPointer
-              style={{ whiteSpace: 'pre-line' }}
+              style={{ whiteSpace: 'pre' }}
             />
           </h1>
           <p>จัดการงาน ตรวจสอบเหตุการณ์ และออกรายงาน ครบในแอพเดียว ด้วยเทคโนโลยีที่ทันสมัยและมีความปลอดภัยสูงสุด</p>
           <div>
-            <SpecularButton
-              href="#download"
-              size="md"
-              radius={24}
-              tint="#ffa20b"
-              tintOpacity={0.22}
-              lineColor="#ffce73"
-              baseColor="#a86a06"
-            >
+            <ShinyButton href="#download">
               ดาวน์โหลดเลย
-              <svg className="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
-            </SpecularButton>
+            </ShinyButton>
           </div>
         </div>
         <div className="landing-hero-image">
