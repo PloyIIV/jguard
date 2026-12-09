@@ -1,11 +1,12 @@
 import { RevealHeading } from "./reveal-heading";
 import Link from "next/link";
+import { company } from "./company-info";
 
 const questions = [
-  { question: "ข้อมูลของฉันปลอดภัยแค่ไหน?", answer: "[คำตอบสั้น ๆ ที่ตอบข้อกังวลเรื่องความเป็นส่วนตัวและการเข้ารหัสข้อมูล]" },
-  { question: "[ใช้งานบนอุปกรณ์อะไรได้บ้าง?]", answer: "[คำตอบ]" },
-  { question: "[มีค่าใช้จ่ายอะไรบ้าง?]", answer: "[คำตอบ]" },
-  { question: "[ติดต่อทีมงานได้ทางไหน?]", answer: "[คำตอบ]" },
+  { question: "JGUARD ดูแลข้อมูลส่วนบุคคลอย่างไร?", answer: <>อ่านรายละเอียดการใช้และการเก็บรักษาข้อมูลได้ใน <a href={company.privacyUrl}>นโยบายคุ้มครองข้อมูลส่วนบุคคลของ JGUARD</a></> },
+  { question: "ใช้งานบนอุปกรณ์อะไรได้บ้าง?", answer: <>JGUARD ดาวน์โหลดได้บน iPhone และ Android จาก <a href="#download">App Store และ Google Play</a></> },
+  { question: "มีค่าใช้จ่ายอะไรบ้าง?", answer: <>สอบถามรายละเอียดค่าบริการสำหรับองค์กรได้ที่หน้า <Link href="/contact">ติดต่อเรา</Link></> },
+  { question: "ติดต่อทีมงานได้ทางไหน?", answer: <>โทร <a href={company.phoneHref}>{company.phone}</a> หรืออีเมล <a href={`mailto:${company.email}`}>{company.email}</a></> },
 ];
 
 export function LandingFaq() {

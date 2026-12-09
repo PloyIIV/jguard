@@ -187,8 +187,8 @@ export function AboutContact() {
               {"สนใจ JGUARD และ JCenter สำหรับบริษัทของคุณ?"}
             </RevealHeading>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
-              <a className={"btn-d"} href={"#contact"}>
-                {"ติดต่อสอบถาม [อีเมล / เบอร์โทร]\n"}
+              <a className={"btn-d"} href={"/contact"}>
+                {"ติดต่อสอบถาม\n"}
                 <svg
                   className={"ico"}
                   style={{ width: "18px", height: "18px" }}

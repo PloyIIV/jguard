@@ -1,14 +1,21 @@
 'use client';
 
-import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { company } from './company-info';
 
 export function ContactForm() {
-  const [notice, setNotice] = useState(false);
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice(true);
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(String(data.get('subject')));
+    const body = encodeURIComponent([
+      `ชื่อ: ${data.get('firstName')} ${data.get('lastName')}`,
+      `อีเมล: ${data.get('email')}`,
+      ...(data.get('phone') ? [`โทรศัพท์: ${data.get('phone')}`] : []),
+      '',
+      String(data.get('message')),
+    ].join('\r\n'));
+    window.location.href = `mailto:${company.email}?subject=${subject}&body=${body}`;
   }
 
   return (
@@ -18,10 +25,11 @@ export function ContactForm() {
         <label><span>นามสกุล <em aria-hidden="true">*</em></span><input name="lastName" autoComplete="family-name" required /></label>
       </div>
       <label><span>อีเมล <em aria-hidden="true">*</em></span><input type="email" name="email" autoComplete="email" required /></label>
+      <label><span>เบอร์โทรศัพท์ (ไม่บังคับ)</span><input type="tel" name="phone" autoComplete="tel" /></label>
       <label><span>หัวข้อ <em aria-hidden="true">*</em></span><input name="subject" required /></label>
       <label><span>ข้อความ <em aria-hidden="true">*</em></span><textarea name="message" rows={6} required /></label>
-      <button type="submit" className="btn-p">ส่งข้อความ <span aria-hidden="true">↗</span></button>
-      {notice && <p role="status" className="contact-form-notice">ขณะนี้ยังไม่ได้ตั้งค่าการส่งข้อความ กรุณาติดต่อทีมงานผ่านช่องทางอื่นเมื่อมีข้อมูลติดต่อ</p>}
+      <button type="submit" className="btn-p">เปิดฉบับร่างอีเมล <span aria-hidden="true">↗</span></button>
+      <p className="contact-form-notice">ตรวจสอบข้อความและกดส่งจากแอปอีเมลของคุณ</p>
     </form>
   );
 }
