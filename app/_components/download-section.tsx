@@ -18,7 +18,7 @@ export function DownloadSection() {
   return (
     <section id="download" className="download-seven">
       <div className="download-seven-inner">
-        <RevealHeading>ดาวน์โหลด JGUARD{" "}<br />แล้วเริ่มจัดการงานได้ง่ายขึ้น</RevealHeading>
+        <RevealHeading revealLines={false}>ดาวน์โหลด JGUARD{" "}<br />แล้วเริ่มจัดการงานได้ง่ายขึ้น</RevealHeading>
         <p className="download-description">
           ลงเวลาเข้าออกงาน บันทึกผู้มาติดต่อ และส่งรายงานประจำวันได้ในแอปเดียว
         </p>

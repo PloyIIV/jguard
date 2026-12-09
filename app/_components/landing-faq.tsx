@@ -28,7 +28,7 @@ export function LandingFaq() {
       </div>
       <div className="faq-list">
         {questions.map(({ question, answer }) => (
-          <details className="faq-item" key={question}>
+          <details className="faq-item" name="jguard-faq" key={question}>
             <summary>
               <span>{question}</span>
               <svg className="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
