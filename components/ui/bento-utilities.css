@@ -1,0 +1,28 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./animated-bento-features.tsx";
+
+@theme {
+  --color-background: #14161b;
+  --color-foreground: #f4f5f7;
+  --color-muted: #1c1f27;
+  --color-muted-foreground: #a9afbd;
+  --color-card: #1c1f27;
+  --color-card-foreground: #f4f5f7;
+  --color-border: #343944;
+}
+
+.bf-root,
+.bf-root * {
+  box-sizing: border-box;
+}
+
+.bf-root :is(h2, h3, p) {
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.bf-root article p {
+  margin-top: .375rem;
+}

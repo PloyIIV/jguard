@@ -1,3 +1,4 @@
+import { RevealHeading } from "../_components/reveal-heading";
 import type { Metadata } from 'next';
 import { SiteHeader } from '../_components/site-header';
 import { ContactForm } from '../_components/contact-form';
@@ -17,7 +18,7 @@ export default function ContactPage() {
         </section>
         <section className="contact-section" aria-labelledby="contact-heading">
           <div className="contact-intro">
-            <h2 id="contact-heading">ให้เราช่วยคุณ<br />เริ่มต้นใช้งาน</h2>
+            <RevealHeading id="contact-heading">ให้เราช่วยคุณ<br />เริ่มต้นใช้งาน</RevealHeading>
             <p>มีคำถามเกี่ยวกับ JGUARD หรือ JCenter? ส่งรายละเอียดมาให้ทีมงานเพื่อสอบถามข้อมูลเพิ่มเติม</p>
             <p className="contact-note">ช่องทางติดต่อและการส่งข้อความจะเปิดใช้งานเมื่อระบุข้อมูลติดต่อของบริษัท</p>
           </div>

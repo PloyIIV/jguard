@@ -1,3 +1,4 @@
+import { RevealHeading } from "./reveal-heading";
 import { SiteHeader } from "./site-header";
 import { AboutStory } from "./about-story";
 import { AboutMission } from "./about-mission";
@@ -40,7 +41,6 @@ export function AboutHero() {
                 margin: "0",
                 fontSize: "52px",
                 lineHeight: "1.25",
-                fontWeight: "600",
                 letterSpacing: "-.01em",
                 textWrap: "balance",
                 maxWidth: "880px",
@@ -111,18 +111,17 @@ export function AboutVision() {
               <circle cx={"12"} cy={"12"} r={"3"}></circle>
             </svg>
           </div>
-          <h2
+          <RevealHeading
             style={{
               position: "relative",
               margin: "0",
               fontSize: "44px",
               lineHeight: "1.25",
-              fontWeight: "600",
               letterSpacing: "-.01em",
             }}
           >
             {"วิสัยทัศน์"}
-          </h2>
+          </RevealHeading>
           <p
             style={{
               position: "relative",
@@ -177,17 +176,16 @@ export function AboutContact() {
               gap: "28px",
             }}
           >
-            <h2
+            <RevealHeading
               style={{
                 margin: "0",
                 fontSize: "40px",
                 lineHeight: "1.3",
-                fontWeight: "600",
                 textWrap: "balance",
               }}
             >
               {"สนใจ JGUARD และ JCenter สำหรับบริษัทของคุณ?"}
-            </h2>
+            </RevealHeading>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
               <a className={"btn-d"} href={"#contact"}>
                 {"ติดต่อสอบถาม [อีเมล / เบอร์โทร]\n"}

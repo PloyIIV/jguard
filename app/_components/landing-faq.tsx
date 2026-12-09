@@ -1,3 +1,4 @@
+import { RevealHeading } from "./reveal-heading";
 import Link from "next/link";
 
 const questions = [
@@ -11,7 +12,7 @@ export function LandingFaq() {
   return (
     <section id="faq" className="faq-section">
       <div className="faq-intro">
-        <h2>คำถามที่พบบ่อย</h2>
+        <RevealHeading>คำถามที่พบบ่อย</RevealHeading>
         <p>รวบรวมคำตอบสำหรับคำถามที่พบบ่อยเกี่ยวกับ JGUARD</p>
         <div className="faq-contact">
           <div className="faq-contact-icon" aria-hidden="true">

@@ -1,6 +1,7 @@
+import { RevealHeading } from "./reveal-heading";
 const stores = [
-  { name: 'App Store', image: '/prototype/screens/appstore.svg', alt: 'Download on the App Store', href: 'https://apps.apple.com/th/app/jguard/id6744638151?l=th' },
-  { name: 'Google Play', image: '/prototype/screens/googleplay.svg', alt: 'Get it on Google Play', href: 'https://play.google.com/store/apps/details?id=com.yoursolution.jguard&pcampaignid=web_share' },
+  { name: 'App Store', image: '/prototype/screens/appstore.svg', alt: 'Download on the App Store', href: 'https://apps.apple.com/th/app/jguard/id6744638151?l=th', score: '5.0', count: '3 คะแนน' },
+  { name: 'Google Play', image: '/prototype/screens/googleplay.svg', alt: 'Get it on Google Play', href: 'https://play.google.com/store/apps/details?id=com.yoursolution.jguard&pcampaignid=web_share', score: '4.4', count: '111 รีวิว' },
 ];
 
 const screens = [
@@ -13,13 +14,15 @@ export function DownloadSection() {
   return (
     <section id="download" className="download-seven">
       <div className="download-seven-inner">
-        <span className="download-seven-label">เริ่มต้นใช้งาน JGUARD</span>
-        <h2>ดาวน์โหลด JGUARD<br />แล้วเริ่มจัดการงานได้ง่ายขึ้น</h2>
+        <RevealHeading>ดาวน์โหลด JGUARD{" "}<br />แล้วเริ่มจัดการงานได้ง่ายขึ้น</RevealHeading>
         <div className="download-seven-stores">
           {stores.map((store) => (
-            <a key={store.name} href={store.href} aria-label={store.name}>
-              <img src={store.image} alt={store.alt} />
-            </a>
+            <div className="download-store" key={store.name}>
+              <a href={store.href}><img src={store.image} alt={store.alt} /></a>
+              <p className="download-store-rating">
+                <span aria-hidden="true">★</span> <strong>{store.score}/5</strong> · {store.count}
+              </p>
+            </div>
           ))}
         </div>
         <div className="download-seven-phones">

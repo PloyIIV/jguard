@@ -1,3 +1,4 @@
+import { RevealHeading } from "./reveal-heading";
 const missions = [
   { title: 'พัฒนาแอพพลิเคชันที่เพิ่มความสะดวกให้เจ้าหน้าที่ในการทำงานประจำวัน', description: 'พัฒนาแอพพลิเคชันที่ใช้งานง่ายและมีประสิทธิภาพสูง ช่วยให้พนักงานรักษาความปลอดภัยสามารถทำงานได้อย่างรวดเร็ว มีประสิทธิภาพ และเพิ่มความเชื่อมั่นในการทำงานของเจ้าหน้าที่' },
   { title: 'พัฒนาระบบหลังบ้านที่มีประสิทธิภาพ', description: 'พัฒนาระบบหลังบ้าน (Dashboard) ที่ใช้งานได้อย่างดีเยี่ยม มีการแจ้งเตือนข้อมูลต่าง ๆ ที่จำเป็นอย่างรวดเร็วและชัดเจน ต่อยอดจนกลายเป็นศูนย์ปฏิบัติการหลัก (Operation Center) ของบริษัทรักษาความปลอดภัย' },
@@ -8,7 +9,7 @@ const missions = [
 export function AboutMission() {
   return (
     <section id="mission" className="about-mission">
-      <h2>พันธกิจ</h2>
+      <RevealHeading>พันธกิจ</RevealHeading>
       <div className="about-mission-list">
         {missions.map((mission) => (
           <article className="about-mission-row" key={mission.title}>

@@ -1,3 +1,4 @@
+import { RevealHeading } from "./reveal-heading";
 import { JcenterHero } from "./jcenter-hero";
 import { SiteHeader } from "./site-header";
 
@@ -15,18 +16,17 @@ export function JcenterOverview() {
           gap: "48px",
         }}
       >
-        <h2
+        <RevealHeading
           style={{
             margin: "0",
             fontSize: "44px",
             lineHeight: "1.25",
-            fontWeight: "600",
             textAlign: "center",
             letterSpacing: "-.01em",
           }}
         >
           {"JCENTER คืออะไร"}
-        </h2>
+        </RevealHeading>
         <div
           className={"card"}
           style={{
@@ -244,18 +244,17 @@ export function JcenterFeatures() {
           gap: "48px",
         }}
       >
-        <h2
+        <RevealHeading
           style={{
             margin: "0",
             fontSize: "44px",
             lineHeight: "1.25",
-            fontWeight: "600",
             textAlign: "center",
             letterSpacing: "-.01em",
           }}
         >
           {"5 ฟีเจอร์บน JCenter"}
-        </h2>
+        </RevealHeading>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
           <div
             className={"card"}
@@ -292,7 +291,6 @@ export function JcenterFeatures() {
                   margin: "0",
                   fontSize: "22px",
                   lineHeight: "1.4",
-                  fontWeight: "600",
                 }}
               >
                 {"รายงานผู้มาติดต่อ"}
@@ -338,7 +336,6 @@ export function JcenterFeatures() {
                   margin: "0",
                   fontSize: "22px",
                   lineHeight: "1.4",
-                  fontWeight: "600",
                 }}
               >
                 {"รายงานการตรวจจุด"}
@@ -381,7 +378,6 @@ export function JcenterFeatures() {
                   margin: "0",
                   fontSize: "22px",
                   lineHeight: "1.4",
-                  fontWeight: "600",
                 }}
               >
                 {"รายงานการเข้า-ออกงาน"}
@@ -431,7 +427,6 @@ export function JcenterFeatures() {
                   margin: "0",
                   fontSize: "22px",
                   lineHeight: "1.4",
-                  fontWeight: "600",
                 }}
               >
                 {"รายงานการลา"}
@@ -477,7 +472,6 @@ export function JcenterFeatures() {
                   margin: "0",
                   fontSize: "22px",
                   lineHeight: "1.4",
-                  fontWeight: "600",
                 }}
               >
                 {"รายงานประจำวัน"}
@@ -528,17 +522,16 @@ export function JcenterContact() {
               gap: "28px",
             }}
           >
-            <h2
+            <RevealHeading
               style={{
                 margin: "0",
                 fontSize: "40px",
                 lineHeight: "1.3",
-                fontWeight: "600",
                 textWrap: "balance",
               }}
             >
               {"ให้ JCenter ช่วยบริหารพนักงานหน้าหน่วยงานของคุณแบบ Real-Time"}
-            </h2>
+            </RevealHeading>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
               <a className={"btn-d"} href={"/contact"}>
                 {"ติดต่อสอบถาม [อีเมล / เบอร์โทร]\n"}
