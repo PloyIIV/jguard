@@ -19,7 +19,7 @@ const wordSplitOptions = thaiSegmenter && {
 
 function observeCards(section: HTMLElement, revealed: WeakSet<Element>) {
   const isOverview = section.matches(".landing-overview");
-  const revealText = !section.matches(".bf-root, .testimonials-section, .faq-section");
+  const revealText = !section.matches(".jcenter-page section, .bf-root, .testimonials-section, .faq-section");
   const textDuration = isOverview ? 1.5 : 5;
 
   const active = new Set<() => void>();

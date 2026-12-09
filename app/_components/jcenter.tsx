@@ -565,7 +565,7 @@ export function JcenterContact() {
 
 export function Jcenter() {
   return (
-    <main>
+    <main className="jcenter-page">
       <SiteHeader page="jcenter" />
       <JcenterHero />
       <JcenterOverview />
