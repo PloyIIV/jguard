@@ -655,7 +655,7 @@ export function BentoFeatures({
       {...props}
     >
       <style>{STYLES}</style>
-      <div className="mx-auto max-w-[1040px] rounded-[2.25rem] border border-border/70 bg-muted/50 shadow-[inset_0_1px_0_rgba(255,255,255,.05)] px-4 pb-4 pt-10 sm:px-9 sm:pb-9 sm:pt-14">
+      <div className="mx-auto max-w-[1040px] px-4 pb-4 pt-10 sm:px-9 sm:pb-9 sm:pt-14">
         <RevealHeading
           className="mx-auto max-w-2xl text-balance text-center text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[2.75rem]"
           style={{ fontFamily }}
