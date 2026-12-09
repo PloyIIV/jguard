@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import ShinyText from '../../components/ui/ShinyText';
-import { ShinyButton } from '../../components/ui/shiny-button';
 
 export function LandingHero() {
   return (
@@ -24,9 +23,10 @@ export function LandingHero() {
           </h1>
           <p>จัดการงาน ตรวจสอบเหตุการณ์ และออกรายงาน ครบในแอพเดียว ด้วยเทคโนโลยีที่ทันสมัยและมีความปลอดภัยสูงสุด</p>
           <div>
-            <ShinyButton href="#download">
+            <a className="landing-hero-download" href="#download">
               ดาวน์โหลดเลย
-            </ShinyButton>
+              <span className="landing-hero-download-icon" aria-hidden="true" />
+            </a>
           </div>
         </div>
         <div className="landing-hero-image">
