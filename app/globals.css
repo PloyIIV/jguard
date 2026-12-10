@@ -472,18 +472,52 @@ html{scroll-padding-top:110px}
 .about-mission-row p{font-size:16px;line-height:1.8;color:#a9afbd;margin:0}
 @media(max-width:700px){.about-story,.about-mission{padding:0 20px 80px}.about-story-photo{aspect-ratio:16 / 9}.about-story-content,.about-mission-row{grid-template-columns:1fr;gap:16px}.about-story-content{margin-top:32px}.about-mission-row{padding:24px 0}}
 
-.landing-page > .landing-hero,
-.home-loading,
-.landing-hero-intro {
+.home-loading {
   background:
     radial-gradient(ellipse clamp(170px, 24vw, 440px) 54% at 29% 53%, #121b2c, transparent 100%),
     radial-gradient(ellipse clamp(180px, 25vw, 450px) 59% at 72% 55%, #2d2721, transparent 100%),
     radial-gradient(ellipse 56% 76% at 50% 52%, #020203 12%, transparent 100%),
     #0c0c0c;
 }
+.landing-hero-intro {
+  background: var(--hero-backdrop);
+}
 .landing-hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
+  --hero-backdrop: radial-gradient(ellipse 68% 108% at 50% 5%,
+    #424447 8%, #23262c 55%, #14161B 100%);
+  background: var(--hero-backdrop) #14161B;
+}
+.landing-hero-artwork {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Keep the patrol map clear of the desktop copy. */
+@media (min-width: 801px) {
+  .landing-hero-artwork {
+    inset: 15.8% 0 15.8% auto;
+    width: 68.4%;
+    height: 68.4%;
+    mask-image: linear-gradient(90deg, transparent, #000 16%),
+      linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+    mask-composite: intersect;
+  }
+}
+.landing-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  /* Fade the artwork using the same backdrop to avoid a color seam. */
+  background: var(--hero-backdrop);
+  mask-image: linear-gradient(90deg, #000 0%, rgb(0 0 0 / 91%) 23%, rgb(0 0 0 / 70%) 40%, rgb(0 0 0 / 12%) 66%, transparent 85%);
 }
 .home-loading,
 .landing-hero-intro {
@@ -517,6 +551,11 @@ html{scroll-padding-top:110px}
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
   gap: clamp(26px, 4vw, 58px);
   align-items: center;
+}
+@media (min-width: 1280px) {
+  .landing-hero-inner {
+    margin-inline-start: min(7%, calc(32px + (100vw - 1280px) / 4));
+  }
 }
 .landing-hero-copy {
   container-type: inline-size;
@@ -600,124 +639,56 @@ html{scroll-padding-top:110px}
   outline: 2px solid #f4f5f7;
   outline-offset: 3px;
 }
-.landing-hero-patrol {
-  position: relative;
-  isolation: isolate;
+.landing-hero-patrol-spacer {
+  /* Preserve the original grid row and therefore the copy/CTA positions. */
   aspect-ratio: 1.12;
-  margin: 0;
 }
-.landing-hero-map {
-  position: absolute;
-  inset: 5% -8% 5% -11%;
+.patrol-route-glow {
+  stroke: #ff8e00;
+  stroke-width: 6;
+  opacity: .48;
+  filter: blur(3px);
 }
-.landing-hero-map::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgb(194 183 166 / 15%) 1px, transparent 1px) center / 27px 27px,
-    linear-gradient(rgb(194 183 166 / 15%) 1px, transparent 1px) center / 27px 27px;
-  transform: rotate(-12deg) scale(1.1);
-  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 70%);
+.patrol-route-base {
+  stroke: #ffab28;
+  stroke-width: 2.3;
 }
-.landing-hero-floor {
-  position: absolute;
-  inset: 12% 12% 14% 15%;
-  display: grid;
-  grid-template-columns: .85fr .78fr 1.14fr;
-  grid-template-rows: 1fr 1.2fr .6fr;
-  gap: clamp(8px, 1.1vw, 16px);
-  transform: rotate(-12deg);
-  mask-image: radial-gradient(ellipse at center, #000 28%, transparent 77%);
+.patrol-route-sweep {
+  display: none;
+  stroke: #fff0bd;
+  stroke-width: 3.2;
+  stroke-dasharray: 11 89;
+  filter: drop-shadow(0 0 4px #ff9a00);
 }
-.landing-hero-floor span {
-  border: 1px solid #ffffff29;
-  background: #99958413;
+.patrol-pin-foot {
+  fill: #ffd88e;
+  stroke: #ff9708;
+  stroke-width: 1.8;
 }
-.landing-hero-floor span:nth-child(1) { grid-column: 1 / 3; }
-.landing-hero-floor span:nth-child(2) { grid-row: 1 / 3; grid-column: 3; }
-.landing-hero-floor span:nth-child(3) { grid-column: 2; }
-.landing-hero-floor span:nth-child(4) { grid-row: 3; grid-column: 1 / 3; }
-.landing-hero-route {
-  position: absolute;
-  inset: 40% 55% 25% 24%;
-  border-block-start: 2px dashed #ffad29;
-  border-inline-start: 2px dashed #ffad29;
+.patrol-pin-halo {
+  fill: none;
+  stroke: #ffad29;
+  stroke-width: 1.5;
+  opacity: .38;
 }
-.landing-hero-checkpoint {
-  position: absolute;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid #ffad29;
-  border-radius: 50%;
-  background: #191c23;
-  color: #ffbf5b;
-  font-size: 10px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  translate: -50% -50%;
+.patrol-pin-body {
+  fill: #091523;
+  stroke: #ff9c13;
+  stroke-width: 2.8;
+  stroke-linejoin: round;
 }
-.landing-hero-checkpoint:nth-child(1) { top: 100%; left: -1px; }
-.landing-hero-checkpoint:nth-child(2) { top: -1px; left: -1px; }
-.landing-hero-checkpoint:nth-child(3) { top: -1px; left: 100%; }
-.landing-hero-tracker {
-  position: absolute;
-  z-index: 2;
-  inset: -1px 0 0 -1px;
-  opacity: 0;
+.patrol-pin-label {
+  fill: #fff5e5;
+  font: 800 13px system-ui, sans-serif;
+  text-anchor: middle;
 }
-.landing-hero-tracker::before {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border: 2px solid #43300d;
-  border-radius: 50%;
-  background: #ffe4a8;
-  box-shadow: 0 0 0 4px rgb(255 162 11 / 28%);
-  translate: -50% -50%;
+.patrol-pin {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
 }
-.landing-hero-phone {
-  position: absolute;
-  top: 50%;
-  right: 3%;
-  width: min(42%, 247px);
-  padding: 6px;
-  translate: 0 -50%;
-  border: 1px solid #68707c;
-  border-radius: clamp(16px, 2.5vw, 28px);
-  background: #101218;
-  box-shadow: 10px 24px 48px #000a;
-}
-.landing-hero-phone-screen {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 183 / 378;
-  border-radius: clamp(10px, 1.9vw, 21px);
-  background: #fff;
-}
-.landing-hero-phone-screen img {
-  position: absolute;
-  top: -25.66%;
-  left: -12.57%;
-  width: 125.68%;
-  max-width: none;
-  height: auto;
-}
-.landing-hero-patrol figcaption {
-  position: absolute;
-  bottom: 12%;
-  left: 11%;
-  margin: 0;
-  padding: 4px 7px;
-  border-radius: 4px;
-  background: #161419;
-  color: #cdd2dc;
-  font-size: clamp(11px, 1vw, 13px);
-}
+.patrol-pin-one { --patrol-delay: 0s; }
+.patrol-pin-two { --patrol-delay: 2.2s; }
+.patrol-pin-three { --patrol-delay: 4.35s; }
 @media (max-width: 800px) {
   .landing-hero-inner {
     width: min(560px, calc(100% - 40px));
@@ -727,19 +698,25 @@ html{scroll-padding-top:110px}
     gap: 22px;
   }
   .landing-hero-copy h1 { font-size: clamp(24px, 9cqi, 48px); }
-  .landing-hero-patrol {
+  .landing-hero-patrol-spacer {
     width: min(100%, 470px);
     margin-inline: auto;
   }
-  .landing-hero-phone { right: 4%; }
+  .landing-hero-artwork {
+    inset: auto auto 0 50%;
+    width: min(132%, 760px);
+    /* Center the drawn map, not its canvas with extra space on the left. */
+    transform: translateX(-62%);
+    height: auto;
+    aspect-ratio: 900 / 506;
+  }
+  .landing-hero::before {
+    mask-image: linear-gradient(180deg, #000 28%, rgb(0 0 0 / 92%) 43%, transparent 70%);
+  }
   .home-loading { min-height: calc(100svh - 69px); }
 }
 @media (max-width: 480px) {
   .home-loading { min-height: calc(100svh - 101px); }
-  .landing-hero-patrol figcaption {
-    bottom: 10%;
-    left: 7%;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .landing-hero-intro {
@@ -747,14 +724,15 @@ html{scroll-padding-top:110px}
     animation: hero-intro-out 340ms 200ms var(--motion-ease-out) both;
   }
   .landing-hero:focus-within .landing-hero-intro { display: none; }
-  .landing-hero-phone {
-    animation: patrol-phone-enter 650ms 290ms var(--motion-ease-out) both;
+  .patrol-route-sweep {
+    display: block;
+    animation: patrol-route-sweep 8s linear infinite;
   }
-  .landing-hero-tracker {
-    animation: patrol-route 2.6s 840ms linear both;
+  .patrol-pin {
+    animation: patrol-pin-arrival 8s var(--patrol-delay) ease-out infinite;
   }
-  .landing-hero-checkpoint:nth-child(3) {
-    animation: patrol-arrival 500ms 2.84s var(--motion-ease-out);
+  .patrol-pin-halo {
+    animation: patrol-pin-halo 8s var(--patrol-delay) ease-out infinite;
   }
   .landing-hero-download-icon::before {
     transition: transform 160ms var(--motion-ease-out);
@@ -767,20 +745,17 @@ html{scroll-padding-top:110px}
   from { opacity: 1; visibility: visible; }
   to { opacity: 0; visibility: hidden; }
 }
-@keyframes patrol-phone-enter {
-  from { transform: translateY(18px) scale(.98); opacity: 0; }
-  to { transform: none; opacity: 1; }
+@keyframes patrol-route-sweep {
+  from { stroke-dashoffset: 11; }
+  to { stroke-dashoffset: -89; }
 }
-@keyframes patrol-route {
-  0% { opacity: 0; transform: translate(0, 100%); }
-  7% { opacity: 1; transform: translate(0, 100%); }
-  43%, 50% { opacity: 1; transform: translate(0, 0); }
-  77% { opacity: 1; transform: translate(100%, 0); }
-  100% { opacity: 0; transform: translate(100%, 0); }
+@keyframes patrol-pin-arrival {
+  0%, 12%, 100% { transform: scale(1); }
+  4% { transform: scale(1.17); filter: drop-shadow(0 0 5px #ff9a00); }
 }
-@keyframes patrol-arrival {
-  0%, 100% { transform: scale(1); }
-  35% { transform: scale(1.22); }
+@keyframes patrol-pin-halo {
+  0%, 13%, 100% { opacity: .38; }
+  5% { opacity: 1; }
 }
 
 /* Motion reinforces interactions and introduces the landing-page artwork. */
