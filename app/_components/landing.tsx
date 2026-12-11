@@ -4,7 +4,7 @@ import { LandingTestimonials } from "./landing-testimonials";
 import { LandingFaq } from "./landing-faq";
 import { SiteHeader } from "./site-header";
 import { DownloadSection } from "./download-section";
-import { LandingHero } from "./landing-hero";
+import { HomeLoadingMark, LandingHero } from "./landing-hero";
 
 export function LandingAppOverview() {
   return (
@@ -140,6 +140,9 @@ export function LandingFeatures() {
 export function Landing() {
   return (
     <main className="landing-page">
+      <div className="landing-hero-intro" aria-hidden="true">
+        <HomeLoadingMark />
+      </div>
       <SiteHeader page="home" />
       <LandingHero />
       <LandingAppOverview />
