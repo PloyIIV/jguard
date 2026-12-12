@@ -13,13 +13,21 @@ export function SiteHeader({ page }: SiteHeaderProps) {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link href="/" className="site-brand">
+        <Link href="/" prefetch={page !== 'home'} className="site-brand">
           <img src="/assets/c2ca6c203f732197.png" alt="โลโก้ JGUARD" width="40" height="40" />
           <strong>JGUARD</strong>
         </Link>
         <nav className="site-nav" aria-label="เมนูหลัก">
           {links.map(({ label, href, active }) => (
-            <Link key={label} href={href} aria-current={active ? 'page' : undefined} className={active ? 'active' : undefined}>{label}</Link>
+            <Link
+              key={label}
+              href={href}
+              prefetch={href === '/' ? !active : undefined}
+              aria-current={active ? 'page' : undefined}
+              className={active ? 'active' : undefined}
+            >
+              {label}
+            </Link>
           ))}
         </nav>
       </div>

@@ -1,15 +1,3 @@
-export function HomeLoadingMark() {
-  return (
-    <div className="home-loading-indicator" aria-hidden="true">
-      <span className="home-loading-mark">
-        <img src="/assets/c2ca6c203f732197.png" alt="" width={48} height={48} />
-        <span>JGUARD</span>
-      </span>
-      <div className="home-loading-track"><span className="home-loading-fill" /></div>
-    </div>
-  );
-}
-
 // The illustration and route share one SVG coordinate space so they crop together.
 const patrolPath =
   'M 490 351 L 354 299 Q 333 291 352 275 L 411 239 Q 422 233 423 218 L 425 207 Q 427 198 444 193 L 485 176 Q 498 170 514 177 L 690 232 Q 731 246 712 267 L 636 321 Q 628 327 617 321 L 597 312 Q 587 307 575 315 L 515 351 Q 503 357 490 351 Z';
