@@ -1,0 +1,116 @@
+import { useTranslations } from "next-intl";
+import type { CSSProperties } from 'react';
+
+// Coordinates in the blueprint viewBox. The three branches join the avenue at different points.
+const gate = [570, 635];
+const stops = [
+  { position: [551, 511], junction: [751, 547], arrival: 0.30 },
+  { position: [1008, 574], junction: [795, 525], arrival: 0.61 },
+  { position: [959, 404], junction: [1001, 418], arrival: 0.93 },
+];
+const checkpoints = [{ position: gate, arrival: 0 }, ...stops];
+const patrolPath = [
+  `M${gate}`,
+  ...stops.map(({ junction, position }, index) =>
+    `L${junction} L${position}${index === stops.length - 1 ? '' : ' L' + junction}`
+  ),
+].join(' ');
+
+// Delayed samples follow the same road as the head, including the tight turns.
+const trail = Array.from({ length: 20 }, (_, i) => (i + 1) / 20);
+
+function PatrolComet() {
+  return (
+    <g
+      className="patrol-comet"
+      style={{ '--patrol-path': `path("${patrolPath}")` } as CSSProperties}
+    >
+      {trail.map((age) => (
+        <ellipse
+          key={age}
+          className="patrol-trail"
+          rx="13"
+          ry={6 - 5 * age}
+          fill="url(#patrol-white)"
+          fillOpacity={(1 - age) * .65}
+          style={{ animationDelay: `calc(var(--patrol-cycle) * ${age * .055})` }}
+        />
+      ))}
+      <circle className="patrol-light" r="15" fill="url(#patrol-white)" />
+    </g>
+  );
+}
+
+function PatrolArtwork() {
+  return (
+    <svg
+      className="landing-hero-artwork"
+      viewBox="0 0 1314 817"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        {/* Hide the moving light as it passes under the canopy and guard booth. */}
+        <clipPath id="patrol-street">
+          <path clipRule="evenodd" d="M0 0H1314V817H0Z M479 548L511 535L696 569L690 610L618 610V580L479 553Z" />
+        </clipPath>
+        {/* Reuse the printed markers for the pulse and larger mobile labels. */}
+        <clipPath id="patrol-marker">
+          <path d="M0 -5 C-5 -15 -20 -23 -20 -37 A20 20 0 1 1 20 -37 C20 -23 5 -15 0 -5Z" />
+        </clipPath>
+        <radialGradient id="patrol-white">
+          <stop offset=".34" stopColor="#fff" />
+          <stop offset=".5" stopColor="#fff9ed" stopOpacity=".9" />
+          <stop offset=".72" stopColor="#ffd493" stopOpacity=".26" />
+          <stop offset="1" stopColor="#ffb554" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <image id="patrol-map" href="/assets/patrol/blueprint.webp" width="1314" height="817" />
+      <g clipPath="url(#patrol-street)">
+        <PatrolComet />
+      </g>
+      {checkpoints.map(({ position: [x, y], arrival }) => (
+        <g
+          key={x}
+          transform={`translate(${x} ${y})`}
+          style={{ '--arrival': `calc(var(--patrol-cycle) * ${arrival})` } as CSSProperties}
+        >
+          <ellipse className="patrol-radar" rx="48" ry="20" />
+          <ellipse className="patrol-radar patrol-radar-echo" rx="42" ry="17" />
+          <g className="patrol-pin" clipPath="url(#patrol-marker)">
+            <use href="#patrol-map" transform={`translate(${-x} ${-y})`} />
+          </g>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function LandingHero() {
+  const t = useTranslations("Hero");
+  return (
+    <section className="landing-hero">
+      <div className="landing-hero-inner">
+        <h1>
+          {t("title")} <span>{t("teams")}</span>
+        </h1>
+        <p>{t("description")}</p>
+        <div className="landing-hero-actions">
+          <a className="landing-hero-download" href="#download">
+            {t("download")}
+            <svg width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 2h6v7h5l-8 8-8-8h5zM2 16h3v3h14v-3h3v6H2z" />
+            </svg>
+          </a>
+          <a className="landing-hero-features" href="#features">
+            <svg width="1em" height="1em" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 2L18 10L4 18Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+            </svg>
+            {t("features")}
+          </a>
+        </div>
+      </div>
+      <PatrolArtwork />
+    </section>
+  );
+}

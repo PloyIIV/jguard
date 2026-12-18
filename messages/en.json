@@ -1,0 +1,238 @@
+{
+  "Header": {
+    "home": "Home",
+    "about": "About us",
+    "contact": "Contact",
+    "nav": "Main menu",
+    "logo": "JGUARD logo",
+    "controls": "Display settings",
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "Language": {
+    "label": "Language",
+    "th": "Thai",
+    "en": "English"
+  },
+  "Metadata": {
+    "title": "JGUARD | Security operations management",
+    "description": "A platform for security guards, patrol teams and housekeeping staff.",
+    "contact": "Contact us | JGUARD"
+  },
+  "Loading": {
+    "home": "Loading JGUARD home page",
+    "page": "Loading page"
+  },
+  "Hero": {
+    "title": "One app for",
+    "teams": "security, patrol and housekeeping teams",
+    "description": "Manage tasks, review incidents and file reports in one secure app.",
+    "download": "Download now",
+    "features": "Explore features"
+  },
+  "Overview": {
+    "title": "About the JGUARD app",
+    "description": "JGUARD helps security guards, patrol officers and housekeeping staff manage their daily tasks and keep workplaces safe.",
+    "details": "Teams can record employee and site details, review incidents and generate reports in one secure app.",
+    "logo": "JGUARD logo"
+  },
+  "Features": {
+    "heading": "Key features",
+    "liveLabel": "Live attendance",
+    "actionLabel": "Write report",
+    "steps": {
+      "schedule": "Schedule",
+      "scan": "Scan QR",
+      "photo": "Photo",
+      "check": "Check",
+      "report": "Report"
+    },
+    "connect": {
+      "title": "Visitor log",
+      "description": "Check visitors in, print passes and scan QR codes on departure. See how many people visited and how many are still on site."
+    },
+    "performance": {
+      "title": "Time and attendance",
+      "description": "Record clock-ins and clock-outs in real time with site location checks and a live photo. Handle missed entries and staff transfers between sites."
+    },
+    "action": {
+      "title": "Daily reports",
+      "description": "Dictate or type daily reports, add multiple photos and sort reports by category."
+    },
+    "assets": {
+      "title": "Leave requests",
+      "description": "Request leave in advance with a reason or supporting documents for HR approval. Managers can limit daily requests based on available cover."
+    },
+    "flow": {
+      "title": "Patrol checkpoints",
+      "description": "Scan QR codes on a schedule and take a photo at each stop. In emergencies, officers can skip a checkpoint and record why. Managers can create unlimited routes and checkpoints, update them or reprint QR codes."
+    }
+  },
+  "Footer": {
+    "description": "Daily task management for security, patrol and housekeeping teams.",
+    "product": "Product",
+    "features": "Features",
+    "faq": "FAQs",
+    "company": "Company",
+    "about": "About us",
+    "contactUs": "Contact us",
+    "contact": "Contact",
+    "privacy": "Privacy policy"
+  },
+  "Company": {
+    "address": "9/72 Soi Sam Wa 7, Min Buri, Bangkok 10510, Thailand",
+    "name": "Your Solution Co., Ltd."
+  },
+  "Faq": {
+    "privacy": {
+      "question": "How does JGUARD handle personal data?",
+      "answer": "See the <policy>JGUARD privacy policy</policy> for details on how we use and store personal data."
+    },
+    "devices": {
+      "question": "Which devices can I use?",
+      "answer": "Download JGUARD for iPhone or Android from the <stores>App Store or Google Play</stores>."
+    },
+    "cost": {
+      "question": "How much does it cost?",
+      "answer": "<contact>Contact us</contact> for pricing for your organization."
+    },
+    "support": {
+      "question": "How can I reach the team?",
+      "answer": "Call <phone>{number}</phone> or email <email>{address}</email>."
+    },
+    "description": "Answers to common questions about JGUARD.",
+    "title": "Frequently asked questions",
+    "more": "Still have questions?",
+    "help": "Our team can answer your questions and tell you more about JGUARD.",
+    "contactUs": "Contact us"
+  },
+  "Contact": {
+    "title": "Contact us",
+    "intro": "Talk to the JGUARD team about what works best for your organization.",
+    "help": "Let us help you",
+    "start": "get started",
+    "questions": "Have questions about JGUARD or JCenter? Share the details with our team.",
+    "phone": "Phone",
+    "name": "Name",
+    "address": "Office address",
+    "notice": "Review and send the message from your email app.",
+    "submit": "Open email draft",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "optionalPhone": "Phone (optional)",
+    "subject": "Subject",
+    "message": "Message",
+    "email": "Email"
+  },
+  "JCenter": {
+    "title": "JCENTER Operations Center",
+    "subtitle": "One dashboard for all sites",
+    "description": "Manage staff across all your sites in real time from a single dashboard.",
+    "contact": "Get in touch",
+    "dashboard": "JCenter dashboard showing projects, users and reports",
+    "overview": "What is JCENTER?",
+    "overviewDetails": "JCenter is a central dashboard that brings the tools for managing on-site staff together in one place.",
+    "audience": "Designed for security companies, cleaning services and similar businesses.",
+    "staffing": "Check in real time whether each site is fully staffed.",
+    "history": "Retrieve past work reports.",
+    "records": "Review employee records.",
+    "hours": "Total hours worked for payroll.",
+    "features": "5 JCenter features",
+    "screenshot": "Screenshot",
+    "visitors": {
+      "title": "Visitor reports",
+      "body": "Look up current and past visits. See vehicle registration numbers, vehicle and driver details, entry and exit times, and who is still on site."
+    },
+    "patrol": {
+      "title": "Patrol reports",
+      "body": "Review who checked each checkpoint and when. See whether the check was normal, flagged an issue, was skipped or was missed."
+    },
+    "attendance": {
+      "title": "Attendance reports",
+      "body": "Review each employee’s photo, name, site, clock-in and clock-out times, and total hours worked each day."
+    },
+    "leave": {
+      "title": "Leave reports",
+      "body": "Review, approve or decline leave requests, set daily leave limits and export reports to Excel."
+    },
+    "daily": {
+      "title": "Daily reports",
+      "body": "Read daily reports from each site, organized by topic with photos and author names."
+    },
+    "cta": "Manage on-site teams in real time with JCenter",
+    "app": "Explore JGUARD"
+  },
+  "About": {
+    "title": "About Your Solution Co., Ltd.",
+    "description": "We developed JGUARD to address the daily challenges security companies face.",
+    "vision": "Our vision",
+    "visionDetails": "We aim to lead the development of apps for security staff and make JGUARD the platform most widely used by security guards.",
+    "cta": "Interested in JGUARD and JCenter for your company?",
+    "contact": "Get in touch",
+    "app": "Explore JGUARD",
+    "founding": "Your Solution Co., Ltd. was founded in 2017. We began by building websites and making mobile phone accessories, then developed JGUARD for the security industry.",
+    "problem": "Security companies were buying visitor registration devices, patrol scanners, time clocks and paper logbooks in large quantities. Communication gaps, management issues and poor after-sales service from equipment suppliers sometimes cost them contracts.",
+    "solution": "Led by our managing director, คุณกนก ทองซุ้นห่อ, we brought together consultants and developers to create JGUARD for security companies and businesses with similar needs. Our goal is to help staff work more efficiently, make operations easier to manage and support lasting growth for our customers.",
+    "photo": "Office space",
+    "story": "How JGUARD began"
+  },
+  "Mission": {
+    "daily": {
+      "title": "Make everyday tasks easier",
+      "description": "Build a fast, intuitive app that helps security guards work efficiently and confidently."
+    },
+    "operations": {
+      "title": "Improve the operations dashboard",
+      "description": "Deliver clear, timely alerts and develop the dashboard into a central operations hub for security companies."
+    },
+    "team": {
+      "title": "Help teams work together",
+      "description": "Train managers and frontline staff to use the app and dashboard and build a shared understanding of how the platform supports their work."
+    },
+    "development": {
+      "title": "Adapt to changing needs",
+      "description": "Keep improving JGUARD to meet market needs and gain international recognition. We are exploring AI for license plate scanning, unusual checkpoint activity and, in the future, facial matching."
+    },
+    "title": "Our mission"
+  },
+  "Download": {
+    "ios": "Download on the App Store",
+    "android": "Get it on Google Play",
+    "attendance": "Clock-in and clock-out screen",
+    "visitor": "Visitor registration screen",
+    "patrol": "Patrol checkpoint screen",
+    "rating": "{score} out of 5 · {count} ratings across both stores",
+    "title": "Download JGUARD",
+    "subtitle": "and simplify your daily work",
+    "description": "Clock in and out, log visitors and submit daily reports in one app."
+  },
+  "Reviews": {
+    "paweena": {
+      "date": "September 2, 2025",
+      "quote": "So easy to use. It makes things much more convenient."
+    },
+    "sane": {
+      "date": "April 5, 2026",
+      "quote": "Works well on site."
+    },
+    "mayuti": {
+      "date": "December 27, 2025",
+      "quote": "It works really well."
+    },
+    "met": {
+      "date": "November 6, 2026",
+      "quote": "Great for submitting work."
+    },
+    "chatchawal": {
+      "date": "May 27, 2026",
+      "quote": "It works well."
+    },
+    "goodjob": {
+      "date": "May 9, 2026",
+      "quote": "It works great."
+    },
+    "title": "What users say",
+    "description": "JGUARD reviews on Google Play, translated from Thai.",
+    "all": "Read all reviews on Google Play"
+  }
+}
