@@ -5,3 +5,7 @@ out/
 .env*
 !.env.example
 
+# AI agent files
+agents.md
+AGENTS.md
+design-qa.md
