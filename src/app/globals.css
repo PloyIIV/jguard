@@ -8,6 +8,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --hero-gold: #ffad0b;
+  --color-copy: #d3d7e0;
+}
+
 @theme {
   --color-background: #14161b;
   --color-foreground: #f4f5f7;
@@ -499,7 +504,6 @@ html{scroll-padding-top:110px}
 .landing-page {
   --home-gutter: 9.4%;
   --home-header-height: clamp(66px, 4vw, 80px);
-  --hero-gold: #ffad0b;
 }
 .landing-page .site-header-inner {
   box-sizing: border-box;
@@ -663,6 +667,159 @@ html{scroll-padding-top:110px}
 .landing-hero-actions a:focus-visible {
   outline: 2px solid #f4f5f7;
   outline-offset: 4px;
+}
+.contact-banner {
+  background: #ffa20b;
+  color: #14161b;
+}
+
+/* Shared light palette for every route, including the loading states. */
+html:not(.dark) body {
+  --day-ink: #182435;
+  --color-copy: #425064;
+  --day-accent: #bf5400;
+  --day-link: #b24b00;
+  --color-background: #edeff5;
+  --color-foreground: var(--day-ink);
+  --color-muted: #f5f7fa;
+  --color-muted-foreground: #536279;
+  --color-card: #fff;
+  --color-card-foreground: var(--day-ink);
+  --color-border: #d7dfe8;
+  color: var(--day-ink);
+  background-color: var(--color-background);
+
+  .landing-page {
+    --section-base: var(--color-background);
+    --section-alt: #f8f9fc;
+  }
+  .home-intro {
+    --hero-backdrop: radial-gradient(ellipse 68% 108% at 50% 5%,
+      #fff 8%, var(--color-muted) 55%, var(--color-background) 100%);
+  }
+  .home-loading-mark { color: var(--day-ink); }
+  .home-loading-track { background: var(--color-border); }
+  .skeleton-block { background: var(--color-border); }
+
+  .site-header { background: var(--color-card); border-color: #dfe4eb; }
+  .site-brand, .site-nav a, .site-header-toggle { color: var(--day-ink); }
+  .site-nav a:is(.active, :hover) { color: var(--day-accent); }
+  .site-header-toggle, .site-header-controls > div {
+    background: var(--color-muted);
+    border-color: var(--color-border);
+  }
+  .site-header-controls button { color: var(--day-ink); }
+  .landing-hero { background: var(--color-background); }
+  .landing-hero-inner h1 { color: var(--day-ink); }
+  .landing-hero-inner h1 span, .jcenter-hero-copy h1 span:last-child { color: var(--day-accent); }
+  .landing-hero-inner p, .jcenter-hero-copy p, .contact-hero p { color: var(--color-copy); }
+  .landing-hero-features, .contact-banner .btn-d + .btn-d {
+    background: var(--color-card);
+    border-color: #9ba9ba;
+    color: var(--day-ink);
+  }
+  .landing-hero-features:hover, .contact-banner .btn-d + .btn-d:hover {
+    color: var(--day-accent);
+    border-color: currentColor;
+  }
+  .landing-hero-actions a:focus-visible { outline-color: var(--day-ink); }
+  .patrol-light { filter: drop-shadow(0 0 3px #ff8500); }
+  .patrol-radar { stroke: #ff8b00; }
+
+  .card, .faq-contact, .contact-form {
+    background-color: var(--color-card);
+    border-color: var(--color-border);
+  }
+  .card:not(.testimonial-card), .faq-contact, .contact-form, .contact-banner {
+    box-shadow: 0 12px 28px -18px rgb(24 36 53 / 18%);
+  }
+  .bf-root {
+    --bf-action-ink: var(--day-ink);
+    --bf-action-shadow: none;
+    --bf-chip-tint: 34%;
+  }
+  .bf-app-tile {
+    background-color: var(--color-muted);
+    box-shadow: 0 0 0 1px var(--color-border), 0 6px 14px -6px rgb(24 36 53 / 20%);
+  }
+
+  .testimonials-intro, .testimonial-card figcaption div span,
+  .faq-intro > p, .faq-contact p, .faq-chevron, .download-rating {
+    color: var(--color-muted-foreground);
+  }
+  .testimonial-card blockquote, .faq-item p, .download-description,
+  .about-story-content p, .about-mission-row p, .contact-intro p, .contact-details dd {
+    color: var(--color-copy);
+  }
+  .testimonial-avatar {
+    background-color: var(--color-background);
+    border-color: var(--color-border);
+  }
+  .testimonials-source, .faq-item p a, .contact-details a { color: var(--day-link); }
+  .testimonials-source:hover, .faq-item p a:hover, .contact-details a:hover { color: var(--day-ink); }
+
+  .faq-contact-icon, .tile { color: var(--day-accent); background: #fff4de; }
+  .faq-contact-action, .faq-list, .faq-item, .about-mission-row { border-color: var(--color-border); }
+  .faq-item[open] :is(summary, .faq-chevron) { color: var(--day-link); }
+  .faq-item summary:focus-visible { outline-color: var(--day-ink); }
+  .btn-p, .contact-banner .btn-d:first-child {
+    background: var(--hero-gold);
+    border-color: var(--hero-gold);
+    color: #14161b;
+  }
+  .btn-p:hover, .contact-banner .btn-d:first-child:hover {
+    background: #ffdc4c;
+    border-color: #ffdc4c;
+  }
+
+  .jcenter-hero-visual img {
+    box-shadow: 0 0 90px rgb(255 162 11 / 12%), 0 30px 70px rgb(24 36 53 / 14%);
+  }
+  .shot {
+    color: var(--color-muted-foreground);
+    background: var(--color-muted);
+    border-color: var(--color-border);
+  }
+  .shot .ico { stroke: var(--day-accent); }
+  .tile .ico, .contact-banner .ico { stroke: currentColor; }
+  .contact-banner {
+    color: var(--day-ink);
+    background: radial-gradient(ellipse 65% 140% at 100% 100%, #ffe5ad, transparent 80%), var(--color-card);
+  }
+
+  .contact-form label { color: var(--day-ink); }
+  .contact-form label em, .contact-form-notice { color: var(--day-link); }
+  .contact-form :is(input, textarea) {
+    background: var(--color-muted);
+    border-color: #8492a6;
+    color: var(--day-ink);
+  }
+  .contact-form :is(input, textarea):focus-visible {
+    background: var(--color-card);
+    outline-color: var(--day-link);
+  }
+
+  .download-seven, .download-seven h2 { color: var(--day-ink); }
+  .download-rating-stars { color: #c5ceda; }
+  .download-rating-fill { color: #df8000; }
+  .download-seven-phones { border-color: var(--color-border); }
+  .download-phone { box-shadow: 0 0 50px rgb(24 36 53 / 14%); }
+
+  .site-footer { background-color: var(--color-card); }
+  .site-footer, .site-footer-legal { border-color: var(--color-border); }
+  .site-footer-brand { color: var(--day-ink); }
+  .site-footer p, .site-footer a, .site-footer-legal { color: var(--color-muted-foreground); }
+  .site-footer a:hover { color: var(--day-link); }
+}
+html.dark .patrol-map-light,
+html:not(.dark) .patrol-map-dark {
+  display: none;
+}
+.patrol-map-light {
+  mask-origin: fill-box;
+  mask-image: linear-gradient(to right, transparent, black 1.2% 97.5%, transparent),
+              linear-gradient(transparent, black 12% 94%, transparent);
+  mask-composite: intersect;
 }
 .patrol-pin {
   transform-origin: 0 0;
@@ -945,19 +1102,19 @@ html{scroll-padding-top:110px}
 }
 
 .landing-page {
-  --section-gray: #23262c;
-  --section-dark-gray: #14161b;
+  --section-base: #23262c;
+  --section-alt: #14161b;
   --section-gutter: max(32px, calc((100% - 1200px) / 2));
   --section-spacing: clamp(48px, 7vw, 104px);
-  background-color: var(--section-gray);
+  background-color: var(--section-base);
 }
 
 .landing-page > section:nth-of-type(even) {
-  background-color: var(--section-dark-gray);
+  background-color: var(--section-alt);
 }
 
 .landing-page > #features {
-  background-color: var(--section-gray);
+  background-color: var(--section-base);
 }
 
 main h1 { font-weight: 900; }

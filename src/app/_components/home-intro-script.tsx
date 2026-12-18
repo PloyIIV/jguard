@@ -5,6 +5,17 @@ import type { Locale } from "@/i18n/routing";
 
 const homeIntroScript = (locale: Locale) => `
 (() => {
+  // Apply the same theme as SiteHeader before first paint on every route.
+  const root = document.documentElement;
+  let dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  try {
+    const saved = localStorage.getItem("jguard-theme");
+    if (saved === "light" || saved === "dark") dark = saved === "dark";
+  } catch {
+    // Use the system preference if storage is unavailable.
+  }
+  root.classList.toggle("dark", dark);
+
   try {
     const key = "jguard:visited";
     if (sessionStorage.getItem(key)) return;
@@ -16,7 +27,6 @@ const homeIntroScript = (locale: Locale) => `
   if (location.pathname !== "/${locale}" || location.hash ||
       matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const root = document.documentElement;
   root.dataset.homeIntro = "visible";
 
   const introTimer = setTimeout(() => {

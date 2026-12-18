@@ -68,7 +68,7 @@ export function LandingAppOverview() {
               style={{
                 margin: "0",
                 fontSize: "18px",
-                color: "#d3d7e0",
+                color: "var(--color-copy)",
                 textWrap: "pretty",
               }}
             >
@@ -78,7 +78,7 @@ export function LandingAppOverview() {
               style={{
                 margin: "0",
                 fontSize: "18px",
-                color: "#a9afbd",
+                color: "var(--color-muted-foreground)",
                 textWrap: "pretty",
               }}
             >

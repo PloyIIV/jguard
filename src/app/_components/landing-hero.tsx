@@ -65,7 +65,11 @@ function PatrolArtwork() {
           <stop offset="1" stopColor="#ffb554" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <image id="patrol-map" href="/assets/patrol/blueprint.webp" width="1314" height="817" />
+      <g id="patrol-map">
+        <image className="patrol-map-dark" href="/assets/patrol/blueprint.webp" width="1314" height="817" />
+        {/* The light artwork has tighter margins. Align its pins with the shared patrol path. */}
+        <image className="patrol-map-light" href="/assets/patrol/blueprint-light.webp" x="254" y="23" width="1036" height="753" />
+      </g>
       <g clipPath="url(#patrol-street)">
         <PatrolComet />
       </g>

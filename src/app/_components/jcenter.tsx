@@ -65,7 +65,7 @@ export function JcenterOverview() {
               style={{
                 margin: "0",
                 fontSize: "18px",
-                color: "#d3d7e0",
+                color: "var(--color-copy)",
                 textWrap: "pretty",
               }}
             >
@@ -75,7 +75,7 @@ export function JcenterOverview() {
               style={{
                 margin: "0",
                 fontSize: "18px",
-                color: "#a9afbd",
+                color: "var(--color-muted-foreground)",
                 textWrap: "pretty",
               }}
             >
@@ -118,7 +118,7 @@ export function JcenterOverview() {
                 style={{
                   margin: "0",
                   fontSize: "16px",
-                  color: "#d3d7e0",
+                  color: "var(--color-copy)",
                   paddingTop: "10px",
                 }}
               >
@@ -144,7 +144,7 @@ export function JcenterOverview() {
                 style={{
                   margin: "0",
                   fontSize: "16px",
-                  color: "#d3d7e0",
+                  color: "var(--color-copy)",
                   paddingTop: "10px",
                 }}
               >
@@ -180,7 +180,7 @@ export function JcenterOverview() {
                 style={{
                   margin: "0",
                   fontSize: "16px",
-                  color: "#d3d7e0",
+                  color: "var(--color-copy)",
                   paddingTop: "10px",
                 }}
               >
@@ -213,7 +213,7 @@ export function JcenterOverview() {
                 style={{
                   margin: "0",
                   fontSize: "16px",
-                  color: "#d3d7e0",
+                  color: "var(--color-copy)",
                   paddingTop: "10px",
                 }}
               >
@@ -293,7 +293,7 @@ export function JcenterFeatures() {
               >
                 {t("visitors.title")}
               </h3>
-              <p style={{ margin: "0", color: "#a9afbd", fontSize: "15px" }}>
+              <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
                 {t("visitors.body")}
               </p>
             </div>
@@ -336,7 +336,7 @@ export function JcenterFeatures() {
               >
                 {t("patrol.title")}
               </h3>
-              <p style={{ margin: "0", color: "#a9afbd", fontSize: "15px" }}>
+              <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
                 {t("patrol.body")}
               </p>
             </div>
@@ -376,7 +376,7 @@ export function JcenterFeatures() {
               >
                 {t("attendance.title")}
               </h3>
-              <p style={{ margin: "0", color: "#a9afbd", fontSize: "15px" }}>
+              <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
                 {t("attendance.body")}
               </p>
             </div>
@@ -423,7 +423,7 @@ export function JcenterFeatures() {
               >
                 {t("leave.title")}
               </h3>
-              <p style={{ margin: "0", color: "#a9afbd", fontSize: "15px" }}>
+              <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
                 {t("leave.body")}
               </p>
             </div>
@@ -466,7 +466,7 @@ export function JcenterFeatures() {
               >
                 {t("daily.title")}
               </h3>
-              <p style={{ margin: "0", color: "#a9afbd", fontSize: "15px" }}>
+              <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
                 {t("daily.body")}
               </p>
             </div>
@@ -490,9 +490,8 @@ export function JcenterContact() {
         }}
       >
         <div
+          className="contact-banner"
           style={{
-            background: "#ffa20b",
-            color: "#14161b",
             borderRadius: "32px",
             padding: "56px",
             display: "flex",

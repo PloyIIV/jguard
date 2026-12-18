@@ -187,7 +187,7 @@ function ConnectArt({ logo }: { logo: React.ReactNode }) {
             {tiles.map((glyph, i) => (
               <div
                 key={i}
-                className="flex shrink-0 items-center justify-center rounded-[15px] bg-[#1b1b1f] shadow-[0_6px_14px_-6px_rgba(0,0,0,.5),inset_0_1px_0_rgba(255,255,255,.08)] ring-1 ring-foreground/10"
+                className="bf-app-tile flex shrink-0 items-center justify-center rounded-[15px] bg-[#1b1b1f] shadow-[0_6px_14px_-6px_rgba(0,0,0,.5),inset_0_1px_0_rgba(255,255,255,.08)] ring-1 ring-foreground/10"
                 style={{ width: TILE, height: TILE }}
               >
                 {glyph}
@@ -346,7 +346,8 @@ function ActionArt({ label }: { label: string }) {
           style={{
             background: `linear-gradient(180deg, ${mix(86, "#fff")}, ${mix(90, "#000")})`,
             boxShadow: `inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.12), 0 10px 22px -8px ${mix(85, "transparent")}`,
-            textShadow: "0 1px 1px rgba(0,0,0,.18)",
+            color: "var(--bf-action-ink, #fff)",
+            textShadow: "var(--bf-action-shadow, 0 1px 1px rgba(0,0,0,.18))",
             animation: `bf-press ${loop} ease-in-out infinite`,
           }}
         >
@@ -548,7 +549,7 @@ function FlowArt({ labels, logo }: { labels: string[]; logo: React.ReactNode }) 
                 dominantBaseline="central"
                 fontSize="11.5"
                 fontWeight="500"
-                style={{ fill: `color-mix(in srgb, ${item.chip.color} 76%, currentColor)` }}
+                style={{ fill: `color-mix(in srgb, ${item.chip.color} var(--bf-chip-tint, 76%), currentColor)` }}
               >
                 {labels[i]}
               </text>

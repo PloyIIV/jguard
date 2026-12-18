@@ -55,7 +55,7 @@ export function AboutHero() {
               style={{
                 margin: "0",
                 fontSize: "18px",
-                color: "#a9afbd",
+                color: "var(--color-muted-foreground)",
                 maxWidth: "680px",
                 textWrap: "pretty",
               }}
@@ -130,7 +130,7 @@ export function AboutVision() {
               margin: "0",
               fontSize: "24px",
               lineHeight: "1.6",
-              color: "#d3d7e0",
+              color: "var(--color-copy)",
               maxWidth: "820px",
               textWrap: "balance",
             }}
@@ -156,9 +156,8 @@ export function AboutContact() {
         }}
       >
         <div
+          className="contact-banner"
           style={{
-            background: "#ffa20b",
-            color: "#14161b",
             borderRadius: "32px",
             padding: "56px",
             display: "flex",
