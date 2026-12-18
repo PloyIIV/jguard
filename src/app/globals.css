@@ -544,7 +544,6 @@ html{scroll-padding-top:110px}
   width: 74.07%;
   height: auto;
   pointer-events: none;
-  mask-image: linear-gradient(transparent, black 9%, black 94%, transparent);
 }
 .home-loading {
   display: grid;
@@ -814,6 +813,15 @@ html:not(.dark) body {
 html.dark .patrol-map-light,
 html:not(.dark) .patrol-map-dark {
   display: none;
+}
+/* Mask the static map separately so compositing the moving pins keeps its edges sharp. */
+.patrol-map-dark {
+  mask-image: linear-gradient(to right, transparent, black 20%),
+              linear-gradient(transparent, black 9% 94%, transparent);
+  mask-composite: intersect;
+}
+html:not(.dark) .landing-hero-artwork {
+  mask-image: linear-gradient(transparent, black 9%, black 94%, transparent);
 }
 .patrol-map-light {
   mask-origin: fill-box;
