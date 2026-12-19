@@ -8,4 +8,7 @@ out/
 # AI agent files
 agents.md
 AGENTS.md
+/CLAUDE.md
+/DESIGN.md
+/PROJECT_STATUS.md
 design-qa.md
