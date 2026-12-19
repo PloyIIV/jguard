@@ -7,7 +7,9 @@
     "logo": "JGUARD logo",
     "controls": "Display settings",
     "toLight": "Switch to light mode",
-    "toDark": "Switch to dark mode"
+    "toDark": "Switch to dark mode",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
   },
   "Language": {
     "label": "Language",

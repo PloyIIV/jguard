@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitcher } from '@/components/LocaleSwitcher';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type SiteHeaderProps = { page: 'home' | 'jcenter' | 'about' | 'contact' };
 
@@ -51,11 +51,48 @@ function MoonIcon() {
   );
 }
 
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+    </svg>
+  );
+}
+
+// Must match the hamburger breakpoint in globals.css (max-width: 849.98px).
+const DESKTOP_NAV_QUERY = '(min-width: 850px)';
+
 export function SiteHeader({ page }: SiteHeaderProps) {
   // SSR and the first client render always use these defaults, so the HTML matches.
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<Theme>('dark');
   const t = useTranslations('Header');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // While the mobile menu is open: Escape, a tap outside the header or widening to desktop closes it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = () => setMenuOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      close();
+      menuButtonRef.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) close();
+    };
+    const desktop = window.matchMedia(DESKTOP_NAV_QUERY);
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    desktop.addEventListener('change', close);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+      desktop.removeEventListener('change', close);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const initialTheme = readStored(THEME_STORAGE_KEY, THEMES) ?? (darkQuery().matches ? 'dark' : 'light');
@@ -102,13 +139,13 @@ export function SiteHeader({ page }: SiteHeaderProps) {
   ];
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="site-header-inner">
         <Link href="/" prefetch={page !== 'home'} className="site-brand">
           <img src="/assets/c2ca6c203f732197.png" alt={t('logo')} width="40" height="40" />
           <strong>JGUARD</strong>
         </Link>
-        <nav className="site-nav" aria-label={t('nav')}>
+        <nav id="site-nav" className="site-nav" aria-label={t('nav')} data-open={menuOpen ? '' : undefined}>
           {links.map(({ label, href, active }) => (
             <Link
               key={href}
@@ -116,6 +153,7 @@ export function SiteHeader({ page }: SiteHeaderProps) {
               prefetch={href === '/' ? !active : undefined}
               aria-current={active ? 'page' : undefined}
               className={active ? 'active' : undefined}
+              onClick={() => setMenuOpen(false)}
             >
               {label}
             </Link>
@@ -134,6 +172,17 @@ export function SiteHeader({ page }: SiteHeaderProps) {
             {mounted ? theme === 'dark' ? <SunIcon /> : <MoonIcon /> : <span aria-hidden="true" style={{ width: 16, height: 16 }} />}
           </button>
           <LocaleSwitcher />
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="site-header-toggle site-menu-toggle"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            aria-label={menuOpen ? t('menuClose') : t('menuOpen')}
+          >
+            <MenuIcon open={menuOpen} />
+          </button>
         </div>
       </div>
     </header>

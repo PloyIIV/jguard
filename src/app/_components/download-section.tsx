@@ -10,9 +10,10 @@ const weightedScore = stores.reduce((total, store) => total + store.score * stor
 const displayScore = weightedScore.toFixed(1);
 
 const screens = [
-  { position: 'side', image: '/prototype/screens/230x499bb%20(6).webp', alt: 'attendance' },
-  { position: 'center', image: '/prototype/screens/230x499bb%20(5).webp', alt: 'visitor' },
-  { position: 'side', image: '/prototype/screens/230x499bb%20(7).webp', alt: 'patrol' },
+  // Each mockup includes its own phone frame (600 x 1223, transparent corners).
+  { position: 'side', image: '/assets/app-screens/attendance.webp', alt: 'attendance' },
+  { position: 'center', image: '/assets/app-screens/visitor.webp', alt: 'visitor' },
+  { position: 'side', image: '/assets/app-screens/patrol.webp', alt: 'patrol' },
 ] as const;
 
 export function DownloadSection() {
@@ -41,7 +42,7 @@ export function DownloadSection() {
         <div className="download-seven-phones">
           {screens.map((screen) => (
             <div className={`download-phone ${screen.position}`} key={screen.image}>
-              <img src={screen.image} alt={t(screen.alt)} />
+              <img src={screen.image} alt={t(screen.alt)} width="600" height="1223" loading="lazy" decoding="async" />
             </div>
           ))}
         </div>
