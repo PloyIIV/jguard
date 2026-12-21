@@ -50,6 +50,43 @@ function PatrolArtwork() {
       focusable="false"
     >
       <defs>
+        {/* Native SVG masks avoid browser-specific CSS mask compositing on SVG images. */}
+        <linearGradient id="patrol-dark-fade-x">
+          <stop offset=".006" stopColor="white" stopOpacity="0" />
+          <stop offset=".20" stopColor="white" />
+          <stop offset=".975" stopColor="white" />
+          <stop offset=".994" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="patrol-dark-fade-y" x2="0%" y2="100%">
+          <stop offset=".006" stopColor="white" stopOpacity="0" />
+          <stop offset=".09" stopColor="white" />
+          <stop offset=".94" stopColor="white" />
+          <stop offset=".994" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="patrol-light-fade-x">
+          <stop offset=".006" stopColor="white" stopOpacity="0" />
+          <stop offset=".02" stopColor="white" />
+          <stop offset=".975" stopColor="white" />
+          <stop offset=".994" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="patrol-light-fade-y" x2="0%" y2="100%">
+          <stop offset=".006" stopColor="white" stopOpacity="0" />
+          <stop offset=".12" stopColor="white" />
+          <stop offset=".94" stopColor="white" />
+          <stop offset=".994" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <mask id="patrol-dark-mask-x" maskUnits="userSpaceOnUse" x=".5" y="1" width="1314" height="817">
+          <rect x=".5" y="1" width="1314" height="817" fill="url(#patrol-dark-fade-x)" />
+        </mask>
+        <mask id="patrol-dark-mask-y" maskUnits="userSpaceOnUse" x=".5" y="1" width="1314" height="817">
+          <rect x=".5" y="1" width="1314" height="817" fill="url(#patrol-dark-fade-y)" />
+        </mask>
+        <mask id="patrol-light-mask-x" maskUnits="userSpaceOnUse" x="254" y="23" width="1036" height="753">
+          <rect x="254" y="23" width="1036" height="753" fill="url(#patrol-light-fade-x)" />
+        </mask>
+        <mask id="patrol-light-mask-y" maskUnits="userSpaceOnUse" x="254" y="23" width="1036" height="753">
+          <rect x="254" y="23" width="1036" height="753" fill="url(#patrol-light-fade-y)" />
+        </mask>
         {/* Hide the moving light as it passes under the canopy and guard booth. */}
         <clipPath id="patrol-street">
           <path clipRule="evenodd" d="M0 0H1314V817H0Z M479 548L511 535L696 569L690 610L618 610V580L479 553Z" />
@@ -67,8 +104,12 @@ function PatrolArtwork() {
       </defs>
       <g id="patrol-map">
         {/* Align the printed pins in each image with the shared patrol path. */}
-        <image className="patrol-map-dark" href="/assets/patrol/blueprint-dark.webp" x=".5" y="1" width="1314" height="817" />
-        <image className="patrol-map-light" href="/assets/patrol/blueprint-light.webp" x="254" y="23" width="1036" height="753" />
+        <g className="patrol-map-dark" mask="url(#patrol-dark-mask-y)">
+          <image href="/assets/patrol/blueprint-dark.webp" x=".5" y="1" width="1314" height="817" mask="url(#patrol-dark-mask-x)" />
+        </g>
+        <g className="patrol-map-light" mask="url(#patrol-light-mask-y)">
+          <image href="/assets/patrol/blueprint-light.webp" x="254" y="23" width="1036" height="753" mask="url(#patrol-light-mask-x)" />
+        </g>
       </g>
       <g clipPath="url(#patrol-street)">
         <PatrolComet />

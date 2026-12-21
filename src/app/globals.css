@@ -532,7 +532,7 @@ html{scroll-padding-top:110px}
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #141519;
+  background: #111317;
 }
 .landing-hero-artwork {
   --patrol-cycle: 10s;
@@ -837,20 +837,8 @@ html.dark .patrol-map-light,
 html:not(.dark) .patrol-map-dark {
   display: none;
 }
-/* Mask the static map separately so compositing the moving pins keeps its edges sharp. */
-.patrol-map-dark {
-  mask-image: linear-gradient(to right, transparent, black 20%),
-              linear-gradient(transparent, black 9% 94%, transparent);
-  mask-composite: intersect;
-}
 html:not(.dark) .landing-hero-artwork {
   mask-image: linear-gradient(transparent, black 9%, black 94%, transparent);
-}
-.patrol-map-light {
-  mask-origin: fill-box;
-  mask-image: linear-gradient(to right, transparent, black 1.2% 97.5%, transparent),
-              linear-gradient(transparent, black 12% 94%, transparent);
-  mask-composite: intersect;
 }
 .patrol-pin {
   transform-origin: 0 0;
