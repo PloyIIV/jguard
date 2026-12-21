@@ -256,14 +256,16 @@ function AttendanceArt({ labels, liveLabel }: { labels: string[]; liveLabel: str
         </g>
         <path d="M84 106L144 142L204 106V154Q204 163 195 163H93Q84 163 84 154Z" fill={`url(#${gradientId})`} stroke="#ffcb72" strokeOpacity=".6" strokeLinejoin="round" />
         {ATTENDANCE_BADGES.map(({ x, y, icon }, i) => (
-          <foreignObject key={x} x={x - 45} y={y - 13} width="90" height="26">
-            <span className="bf-art-badge">
-              <svg width="16" height="16" viewBox="-8 -8 16 16" fill="none" stroke="currentColor" strokeLinejoin="round" opacity=".8">
-                <path d={icon} />
-              </svg>
-              <span>{labels[i]}</span>
-            </span>
-          </foreignObject>
+          <g key={x} transform={`translate(${x} ${y})`}>
+            <rect x="-44.5" y="-12.5" width="89" height="25" rx="12.5"
+              fill="var(--bf-inset)" stroke="currentColor" strokeOpacity=".14" />
+            <path d={icon} transform="translate(-32 0)" stroke="currentColor"
+              strokeLinejoin="round" opacity=".8" />
+            <text x="9" y="4.5" textAnchor="middle" fill="currentColor"
+              fontSize="13" fontWeight="500">
+              {labels[i]}
+            </text>
+          </g>
         ))}
       </svg>
     </div>

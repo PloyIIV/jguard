@@ -55,7 +55,6 @@ html:not(.dark) .bf-dotted-art {
   top: 50%;
 }
 
-.bf-art-badge,
 .bf-privacy-badge {
   display: flex;
   align-items: center;
