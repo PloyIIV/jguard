@@ -1915,8 +1915,9 @@ html:not(.dark) .landing-hero-artwork {
       patrol-trail-direction var(--patrol-cycle) steps(1, end) infinite;
   }
   .patrol-pin {
-    animation: patrol-arrival var(--patrol-cycle) ease-in-out var(--arrival)
-      infinite;
+    animation:
+      patrol-float 4.8s ease-in-out calc(-1 * var(--arrival)) infinite,
+      patrol-arrival var(--patrol-cycle) ease-in-out var(--arrival) infinite;
   }
   .patrol-radar {
     animation: patrol-ripple var(--patrol-cycle) linear var(--arrival) infinite;
@@ -2018,6 +2019,14 @@ html:not(.dark) .landing-hero-artwork {
   90.6745%,
   100% {
     rotate: 18.43deg;
+  }
+}
+@keyframes patrol-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
   }
 }
 @keyframes patrol-arrival {
