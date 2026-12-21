@@ -234,9 +234,36 @@ function GoldGradient({ id }: { id: string }) {
 
 const ATTENDANCE_BADGES = [
   { x: 54, y: 32, icon: "M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M0-3v3l3 2" },
-  { x: 232, y: 64, icon: "M0-6H-5V6H0M-1 0H7M4-3L7 0 4 3" },
+  { x: 232, y: 64, icon: "M-1-6H-6V6H-1M-2 0H6M3-3L6 0 3 3" },
   { x: 56, y: 169, icon: "M-6-4H6V6H-6ZM-3-6v4m6-4v4m-9 1H6M-3 2l2 2 4-4" },
 ];
+
+function BadgeContent({ icon, label }: { icon: string; label: string }) {
+  const text = React.useRef<SVGTextElement>(null);
+  const [width, setWidth] = React.useState(44);
+
+  React.useLayoutEffect(() => {
+    const node = text.current;
+    if (!node) return;
+    const measure = () => setWidth(node.getComputedTextLength());
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [label]);
+
+  // Center a 12-unit icon, a 6-unit gap and the measured label as one row.
+  return (
+    <>
+      <path d={icon} transform={`translate(${-width / 2 - 3} 0)`} stroke="currentColor"
+        strokeLinejoin="round" opacity=".8" />
+      <text ref={text} x="9" y="4.5" textAnchor="middle" fill="currentColor"
+        fontSize="13" fontWeight="500">
+        {label}
+      </text>
+    </>
+  );
+}
 
 function AttendanceArt({ labels, liveLabel }: { labels: string[]; liveLabel: string }) {
   const gradientId = React.useId();
@@ -259,12 +286,7 @@ function AttendanceArt({ labels, liveLabel }: { labels: string[]; liveLabel: str
           <g key={x} transform={`translate(${x} ${y})`}>
             <rect x="-44.5" y="-12.5" width="89" height="25" rx="12.5"
               fill="var(--bf-inset)" stroke="currentColor" strokeOpacity=".14" />
-            <path d={icon} transform="translate(-32 0)" stroke="currentColor"
-              strokeLinejoin="round" opacity=".8" />
-            <text x="9" y="4.5" textAnchor="middle" fill="currentColor"
-              fontSize="13" fontWeight="500">
-              {labels[i]}
-            </text>
+            <BadgeContent icon={icon} label={labels[i]} />
           </g>
         ))}
       </svg>
