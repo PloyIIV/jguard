@@ -12,6 +12,7 @@
     "menuClose": "Close menu"
   },
   "Language": {
+    "switchTo": "Switch to {language}",
     "label": "Language",
     "th": "Thai",
     "en": "English"

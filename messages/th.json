@@ -12,6 +12,7 @@
     "menuClose": "ปิดเมนู"
   },
   "Language": {
+    "switchTo": "เปลี่ยนเป็น{language}",
     "label": "ภาษา",
     "th": "ภาษาไทย",
     "en": "ภาษาอังกฤษ"

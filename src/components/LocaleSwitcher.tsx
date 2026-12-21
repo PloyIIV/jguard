@@ -10,6 +10,7 @@ const labels = {th: 'TH', en: 'ENG'};
 
 export function LocaleSwitcher() {
   const locale = useLocale();
+  const nextLocale: Locale = locale === 'th' ? 'en' : 'th';
   const t = useTranslations('Language');
   const router = useRouter();
   const pathname = usePathname();
@@ -46,23 +47,25 @@ export function LocaleSwitcher() {
 
   return (
     <div
-      role="group"
-      aria-label={t('label')}
       className="inline-flex shrink-0 items-center rounded-full border border-solid border-white/20 bg-muted p-0.5"
     >
-      {routing.locales.map((code) => (
-        <button
-          key={code}
-          type="button"
-          aria-label={t(code)}
-          aria-pressed={locale === code}
-          disabled={pending}
-          onClick={() => select(code)}
-          className="h-7 cursor-pointer rounded-full border-0 bg-transparent px-2 font-[inherit] text-xs font-semibold text-foreground hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffa20b] aria-pressed:bg-[#ffa20b] aria-pressed:text-background disabled:cursor-wait"
-        >
-          <span lang={code}>{labels[code]}</span>
-        </button>
-      ))}
+      <button
+        type="button"
+        aria-label={t('switchTo', {language: t(nextLocale)})}
+        disabled={pending}
+        onClick={() => select(nextLocale)}
+        className="group inline-flex cursor-pointer items-center rounded-full border-0 bg-transparent p-0 font-[inherit] text-xs font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffa20b] disabled:cursor-wait"
+      >
+        {routing.locales.map((code) => (
+          <span
+            key={code}
+            lang={code}
+            className={`inline-flex h-7 items-center rounded-full px-2 ${locale === code ? 'bg-[#ffa20b] text-background' : 'group-hover:bg-white/10'}`}
+          >
+            {labels[code]}
+          </span>
+        ))}
+      </button>
     </div>
   );
 }
