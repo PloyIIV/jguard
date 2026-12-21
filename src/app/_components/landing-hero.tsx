@@ -98,10 +98,15 @@ function PatrolArtwork() {
         <clipPath id="patrol-street">
           <path clipRule="evenodd" d="M0 0H1314V817H0Z M479 548L511 535L696 569L690 610L618 610V580L479 553Z" />
         </clipPath>
-        {/* Reuse the printed markers for the pulse and larger mobile labels. */}
-        <clipPath id="patrol-marker">
-          <path d="M0 -5 C-5 -15 -20 -23 -20 -37 A20 20 0 1 1 20 -37 C20 -23 5 -15 0 -5Z" />
-        </clipPath>
+        <linearGradient id="pin-orange" x2="0%" y2="100%">
+          <stop stopColor="#ffa408" />
+          <stop offset=".65" stopColor="#f80" />
+          <stop offset="1" stopColor="#ffa426" />
+        </linearGradient>
+        <g id="patrol-marker">
+          <path fill="url(#pin-orange)" d="M0 -3C-5 -12 -22 -22 -22 -36a22 22 0 1 1 44 0C22 -22 5 -12 0 -3Z" />
+          <path d="M-17 -41Q-13 -53 -1 -54" stroke="white" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+        </g>
         <radialGradient id="patrol-white">
           <stop offset=".34" stopColor="#fff" />
           <stop offset=".5" stopColor="#fff9ed" stopOpacity=".9" />
@@ -109,8 +114,7 @@ function PatrolArtwork() {
           <stop offset="1" stopColor="#ffb554" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <g id="patrol-map">
-        {/* Align the printed pins in each image with the shared patrol path. */}
+      <g>
         <g className="patrol-map-dark" mask="url(#patrol-dark-mask-y)">
           <image href="/assets/patrol/blueprint-dark.webp" x=".5" y="1" width="1314" height="817" mask="url(#patrol-dark-mask-x)" />
         </g>
@@ -121,7 +125,7 @@ function PatrolArtwork() {
       <g clipPath="url(#patrol-street)">
         <PatrolComet />
       </g>
-      {checkpoints.map(({ position: [x, y], arrival }) => (
+      {checkpoints.map(({ position: [x, y], arrival }, index) => (
         <g
           key={x}
           transform={`translate(${x} ${y})`}
@@ -129,8 +133,16 @@ function PatrolArtwork() {
         >
           <ellipse className="patrol-radar" rx="48" ry="20" />
           <ellipse className="patrol-radar patrol-radar-echo" rx="42" ry="17" />
-          <g className="patrol-pin" clipPath="url(#patrol-marker)">
-            <use href="#patrol-map" transform={`translate(${-x} ${-y})`} />
+          <g className="patrol-pin" fill="white">
+            <use href="#patrol-marker" />
+            {index === 0 ? (
+              <path d="M0 -48Q5 -44 10 -45V-34Q10 -30 0 -24Q-10 -30 -10 -34V-45Q-5 -44 0 -48Z"
+                fill="none" stroke="white" strokeWidth="2.5" strokeLinejoin="round" />
+            ) : (
+              <text y="-28" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="29" fontWeight="600">
+                {index}
+              </text>
+            )}
           </g>
         </g>
       ))}
