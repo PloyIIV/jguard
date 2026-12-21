@@ -123,6 +123,7 @@ export function LandingFeatures() {
       logo={<img src="/assets/c2ca6c203f732197.png" alt="" width="44" height="44" style={{ borderRadius: 10 }} />}
       liveLabel={t("liveLabel")}
       actionLabel={t("actionLabel")}
+      leaveLabels={[t("assets.sick"), t("assets.personal"), t("assets.annual")]}
       flowLabels={[t("steps.schedule"), t("steps.scan"), t("steps.photo"), t("steps.check"), t("steps.report")]}
       fontFamily="inherit"
       features={{

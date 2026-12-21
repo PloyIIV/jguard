@@ -28,6 +28,7 @@ export interface BentoFeaturesProps extends Omit<React.HTMLAttributes<HTMLElemen
   /** Label of the button on the action card */
   actionLabel?: string;
   /** Five chip labels on the flow card */
+  leaveLabels?: [string, string, string];
   flowLabels?: [string, string, string, string, string];
   /** Font stack for the headline and card titles */
   fontFamily?: string;
@@ -62,7 +63,7 @@ const mix = (pct: number, other: string) =>
 const STYLES = `
 @keyframes bf-ping { 0% { transform: scale(1); opacity: .6 } 75%, 100% { transform: scale(2.4); opacity: 0 } }
 @keyframes bf-halo { 0%, 100% { transform: scale(1); opacity: 1 } 50% { transform: scale(1.09); opacity: .55 } }
-@keyframes bf-float { 0%, 100% { transform: translateY(0) rotate(var(--bf-r, 0deg)) } 50% { transform: translateY(-7px) rotate(calc(var(--bf-r, 0deg) + 5deg)) } }
+@keyframes bf-scan { 0%, 100% { transform: translateY(-53px) } 50% { transform: translateY(53px) } }
 @keyframes bf-dash { from { stroke-dashoffset: 116 } to { stroke-dashoffset: 0 } }
 @keyframes bf-breathe { 0%, 100% { transform: scale(1); opacity: 1 } 50% { transform: scale(1.06); opacity: .8 } }
 @keyframes bf-cursor {
@@ -80,7 +81,6 @@ const STYLES = `
 .bf-origin { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) {
   .bf-root [data-bf-anim] { animation: none !important; }
-  .bf-root [data-bf-enter] { transition: none !important; }
 }
 `;
 
@@ -380,98 +380,43 @@ function ActionArt({ label }: { label: string }) {
   );
 }
 
-/* ------------------------------------ 4 · asset box ------------------------------------ */
+/* ------------------------------------ 4 · leave requests ------------------------------------ */
 
-const COINS: Array<{ x: number; y: number; size: number; color: string; glyph: string; r: number; d: number }> = [
-  { x: -136, y: -86, size: 40, color: "#f59e0b", glyph: "$", r: -12, d: 4.6 },
-  { x: -84, y: -138, size: 34, color: "#0ea5e9", glyph: "€", r: 8, d: 5.4 },
-  { x: -26, y: -124, size: 46, color: "accent", glyph: "%", r: -4, d: 5 },
-  { x: 36, y: -154, size: 38, color: "#ef4444", glyph: "¥", r: 10, d: 4.2 },
-  { x: 88, y: -120, size: 42, color: "#8b5cf6", glyph: "£", r: -8, d: 5.8 },
-  { x: 140, y: -96, size: 34, color: "#475569", glyph: "#", r: 14, d: 4.9 },
+const LEAVE_BADGES = [
+  { x: -64, y: -61, width: 72, icon: "M-2-6h4v4h4v4H2v4h-4V2h-4v-4h4Z" },
+  { x: 64, y: -46, width: 82, icon: "M-6-4H6V6H-6ZM-3-6v4m6-4v4m-9 1H6" },
+  { x: -61, y: 51, width: 72, icon: "M-6 0a6 6 0 0 1 12 0ZM0 0v4a2 2 0 0 1-4 0M0-6v-1" },
 ];
 
-function AssetsArt({ seen, font }: { seen: boolean; font: string }) {
-  const shadeId = React.useId();
-  const fade = "linear-gradient(to bottom, #000 70%, transparent 100%)";
+function LeaveArt({ labels }: { labels: string[] }) {
+  const clipId = React.useId();
+  const shield = "M0-71 59-50V0Q59 47 0 72Q-59 47-59 0V-50Z";
   return (
-    <div className="absolute inset-0" style={{ maskImage: fade, WebkitMaskImage: fade }}>
-      <div data-bf-anim className="absolute inset-0" style={{ animation: "bf-breathe 6s ease-in-out infinite", transformOrigin: "50% 100%" }}>
-        <span
-          className="absolute bottom-0 left-1/2 h-[420px] w-[420px] -translate-x-1/2 translate-y-1/2 rounded-full"
-          style={{ background: mix(20, "transparent") }}
-        />
-        <span
-          className="absolute bottom-0 left-1/2 h-[330px] w-[330px] -translate-x-1/2 translate-y-1/2 rounded-full"
-          style={{ background: mix(26, "transparent") }}
-        />
-        <span className="absolute bottom-0 left-1/2 h-[236px] w-[236px] -translate-x-1/2 translate-y-1/2 rounded-full bg-card" />
-      </div>
-
-      <div className="absolute bottom-0 left-1/2 z-10">
-        {COINS.map((coin, i) => {
-          const color = coin.color === "accent" ? "var(--bf-accent)" : coin.color;
-          return (
-            <div
-              key={i}
-              data-bf-enter
-              className="absolute"
-              style={{
-                left: coin.x - coin.size / 2,
-                top: coin.y - coin.size / 2,
-                width: coin.size,
-                height: coin.size,
-                opacity: seen ? 1 : 0,
-                transform: seen
-                  ? "translate(0, 0) scale(1)"
-                  : `translate(${-coin.x * 0.8}px, ${-coin.y - 10}px) scale(.25)`,
-                transition: `transform .95s cubic-bezier(.3,1.45,.5,1) ${0.35 + i * 0.09}s, opacity .4s ease ${0.35 + i * 0.09}s`,
-              }}
-            >
-              <div
-                data-bf-anim
-                className="flex h-full w-full items-center justify-center rounded-full font-bold text-white ring-[3px] ring-card"
-                style={{
-                  ["--bf-r" as string]: `${coin.r}deg`,
-                  fontFamily: font,
-                  fontSize: coin.size * 0.46,
-                  background: `radial-gradient(circle at 32% 26%, color-mix(in srgb, ${color} 70%, #fff), ${color} 58%, color-mix(in srgb, ${color} 78%, #000))`,
-                  boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.28), 0 8px 16px -6px rgba(0,0,0,.35)",
-                  animation: `bf-float ${coin.d}s ease-in-out ${-i * 0.7}s infinite`,
-                }}
-              >
-                {coin.glyph}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <svg
-        viewBox="0 0 240 132"
-        className="absolute bottom-[-22px] left-1/2 z-20 w-[236px] -translate-x-1/2 text-foreground"
-        stroke="currentColor"
-        strokeOpacity=".14"
-        strokeLinejoin="round"
-        aria-hidden
-      >
+    <div className="bf-leave">
+      <svg width="100%" height="100%" viewBox="-112 -107 224 214" fill="none">
         <defs>
-          <linearGradient id={shadeId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="currentColor" stopOpacity=".015" />
-            <stop offset="1" stopColor="currentColor" stopOpacity=".1" />
-          </linearGradient>
+          <clipPath id={clipId}><path d={shield} /></clipPath>
         </defs>
-        {/* inside of the box */}
-        <path d="M52 30h136l10 18H42z" className="fill-card" />
-        <path d="M52 30h136l10 18H42z" fill="#000" fillOpacity=".14" />
-        {/* flaps */}
-        <path d="M42 48 16 40l12-20 24 10z" className="fill-card" />
-        <path d="M42 48 16 40l12-20 24 10z" fill="currentColor" fillOpacity=".04" />
-        <path d="M198 48l28-14-14-20-24 16z" className="fill-card" />
-        <path d="M198 48l28-14-14-20-24 16z" fill="currentColor" fillOpacity=".03" />
-        {/* front */}
-        <rect x="42" y="48" width="156" height="86" className="fill-card" />
-        <rect x="42" y="48" width="156" height="86" fill={`url(#${shadeId})`} />
+        <circle r="87" stroke="currentColor" strokeOpacity=".22" strokeDasharray="2 2.5" />
+        <path d={shield} fill="var(--color-card)" />
+        <path d={shield} fill="#ffa20b" stroke="#ffa20b" opacity=".3" />
+        <path d={shield} transform="scale(.72)" fill="#ffa20b" />
+        <g clipPath={`url(#${clipId})`}>
+          <g data-bf-anim style={{ animation: "bf-scan 4s ease-in-out infinite" }}>
+            <rect x="-60" width="120" height="24" fill="currentColor" opacity=".1" />
+            <path d="M-60 0H60" stroke="currentColor" />
+          </g>
+        </g>
+        <path fill="#000" fillRule="evenodd" d="M-5 5a11 11 0 1 1 10 0L7 20H-7ZM-4-5a4 4 0 1 0 8 0 4 4 0 1 0-8 0" />
+        {LEAVE_BADGES.map(({ x, y, width, icon }, i) => (
+          <g key={x} transform={`translate(${x} ${y})`}>
+            <rect x={-width / 2} y="-12" width={width} height="24" rx="12" fill="var(--bf-inset)" stroke="currentColor" strokeOpacity=".12" />
+            <path d={icon} transform={`translate(${14 - width / 2} 0) scale(.85)`} stroke="currentColor" strokeLinejoin="round" opacity=".75" />
+            <text x="8" y="4" textAnchor="middle" fill="currentColor" fontSize="11" fontWeight="500">{labels[i]}</text>
+          </g>
+        ))}
+        <circle cx="57" cy="62" r="13" fill="currentColor" stroke="var(--color-card)" strokeWidth="2" />
+        <path d="m52 62 3 3 6-6" stroke="var(--color-card)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </div>
   );
@@ -594,6 +539,7 @@ export function BentoFeatures({
   logo,
   liveLabel = "Live tracking",
   actionLabel = "Export report",
+  leaveLabels = ["Sick", "Personal", "Annual"],
   flowLabels = ["Transactions", "Performance", "Payouts", "Holdings", "Prices"],
   fontFamily = '"Samsung Sharp Sans", "SamsungSharpSans", "Outfit", "Lexend", ui-sans-serif, system-ui, sans-serif',
   className,
@@ -602,7 +548,6 @@ export function BentoFeatures({
 }: BentoFeaturesProps) {
   const ref = React.useRef<HTMLElement>(null);
   const [inView, setInView] = React.useState(false);
-  const [seen, setSeen] = React.useState(false);
   const [gauge, setGauge] = React.useState(0.12);
 
   React.useEffect(() => {
@@ -611,7 +556,6 @@ export function BentoFeatures({
     const io = new IntersectionObserver(
       ([entry]) => {
         setInView(entry.isIntersecting);
-        if (entry.isIntersecting) setSeen(true);
       },
       { threshold: 0.12 }
     );
@@ -642,7 +586,7 @@ export function BentoFeatures({
     { key: "connect", wide: false, art: <ConnectArt logo={mark} /> },
     { key: "performance", wide: false, art: <GaugeArt value={gauge} liveLabel={liveLabel} /> },
     { key: "action", wide: false, art: <ActionArt label={actionLabel} /> },
-    { key: "assets", wide: true, art: <AssetsArt seen={seen} font={fontFamily} /> },
+    { key: "assets", wide: true, art: <LeaveArt labels={leaveLabels} /> },
     { key: "flow", wide: true, art: <FlowArt labels={flowLabels} logo={mark} /> },
   ];
 

@@ -63,6 +63,9 @@
       "description": "Dictate or type daily reports, add multiple photos and sort reports by category."
     },
     "assets": {
+      "sick": "Sick",
+      "personal": "Personal",
+      "annual": "Annual",
       "title": "Leave requests",
       "description": "Request leave in advance with a reason or supporting documents for HR approval. Managers can limit daily requests based on available cover."
     },
