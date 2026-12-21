@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { ContactBanner } from "./contact-banner";
 import { RevealHeading } from "./reveal-heading";
 import { JcenterHero } from "./jcenter-hero";
 import { SiteHeader } from "./site-header";
@@ -477,88 +477,15 @@ export function JcenterFeatures() {
   );
 }
 
-export function JcenterContact() {
-  const t = useTranslations("JCenter");
-  return (
-    <>
-      <section
-        id={"contact"}
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          padding: "0 32px 104px",
-        }}
-      >
-        <div
-          className="contact-banner"
-          style={{
-            borderRadius: "32px",
-            padding: "56px",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "40px",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div
-            style={{
-              flex: "1 1 420px",
-              minWidth: "0",
-              display: "flex",
-              flexDirection: "column",
-              gap: "28px",
-            }}
-          >
-            <RevealHeading
-              style={{
-                margin: "0",
-                fontSize: "40px",
-                lineHeight: "1.3",
-                textWrap: "balance",
-              }}
-            >
-              {t("cta")}
-            </RevealHeading>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
-              <Link className="btn-p" href={"/contact"}>
-                {t("contact")}
-                <svg
-                  className={"ico"}
-                  style={{ width: "18px", height: "18px" }}
-                  viewBox={"0 0 24 24"}
-                  aria-hidden={"true"}
-                >
-                  <path d={"M7 17 17 7M8 7h9v9"}></path>
-                </svg>
-              </Link>
-              <Link className={"btn-d"} href={"/"}>
-                {t("app")}
-                <svg
-                  className={"ico"}
-                  style={{ width: "18px", height: "18px" }}
-                  viewBox={"0 0 24 24"}
-                  aria-hidden={"true"}
-                >
-                  <path d={"M7 17 17 7M8 7h9v9"}></path>
-                </svg>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
 export function Jcenter() {
+  const t = useTranslations("JCenter");
   return (
     <main className="jcenter-page">
       <SiteHeader page="jcenter" />
       <JcenterHero />
       <JcenterOverview />
       <JcenterFeatures />
-      <JcenterContact />
+      <ContactBanner>{t("cta")}</ContactBanner>
     </main>
   );
 }

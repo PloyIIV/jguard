@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { ContactBanner } from "./contact-banner";
 import { RevealHeading } from "./reveal-heading";
 import { SiteHeader } from "./site-header";
 import { AboutStory } from "./about-story";
@@ -143,81 +143,8 @@ export function AboutVision() {
   );
 }
 
-export function AboutContact() {
-  const t = useTranslations("About");
-  return (
-    <>
-      <section
-        id={"contact"}
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          padding: "0 32px 104px",
-        }}
-      >
-        <div
-          className="contact-banner"
-          style={{
-            borderRadius: "32px",
-            padding: "56px",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "40px",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div
-            style={{
-              flex: "1 1 420px",
-              minWidth: "0",
-              display: "flex",
-              flexDirection: "column",
-              gap: "28px",
-            }}
-          >
-            <RevealHeading
-              style={{
-                margin: "0",
-                fontSize: "40px",
-                lineHeight: "1.3",
-                textWrap: "balance",
-              }}
-            >
-              {t("cta")}
-            </RevealHeading>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
-              <Link className={"btn-d"} href={"/contact"}>
-                {t("contact")}
-                <svg
-                  className={"ico"}
-                  style={{ width: "18px", height: "18px" }}
-                  viewBox={"0 0 24 24"}
-                  aria-hidden={"true"}
-                >
-                  <path d={"M7 17 17 7M8 7h9v9"}></path>
-                </svg>
-              </Link>
-              <Link className={"btn-d"} href={"/"}>
-                {t("app")}
-                <svg
-                  className={"ico"}
-                  style={{ width: "18px", height: "18px" }}
-                  viewBox={"0 0 24 24"}
-                  aria-hidden={"true"}
-                >
-                  <path d={"M7 17 17 7M8 7h9v9"}></path>
-                </svg>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
 export function About() {
+  const t = useTranslations("About");
   return (
     <main>
       <SiteHeader page="about" />
@@ -225,7 +152,7 @@ export function About() {
       <AboutStory />
       <AboutVision />
       <AboutMission />
-      <AboutContact />
+      <ContactBanner>{t("cta")}</ContactBanner>
     </main>
   );
 }
