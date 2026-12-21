@@ -27,7 +27,7 @@
 .download-seven{overflow:hidden;border-top:1px solid #292d37;border-bottom:1px solid #292d37;background:#1c1f27;text-align:center;padding:88px 24px 0}.download-seven-inner{max-width:1100px;margin:auto}.download-seven-label{display:inline-block;border:1px solid rgba(255,162,11,.5);border-radius:999px;padding:7px 16px;color:#ffa20b;font-size:14px}.download-seven h2{font-size:clamp(32px,4vw,54px);line-height:1.3;margin:24px auto 12px;color:#f4f5f7}.download-seven p{color:#a9afbd;margin:0}.download-seven-stores{display:flex;justify-content:center;gap:12px;margin:30px 0 60px}.download-seven-stores a{background:#ffa20b;color:#14161b;border-radius:999px;padding:13px 22px;font-weight:600;text-decoration:none}.download-seven-stores a span{margin-left:10px}.download-seven-phones{height:370px;display:flex;align-items:flex-end;justify-content:center;gap:22px;overflow:hidden}.download-phone{width:210px;border:7px solid #343944;border-radius:30px 30px 0 0;background:#14161b;overflow:hidden;box-shadow:0 0 50px #0006}.download-phone img{width:100%;height:auto;display:block}.download-phone.side{width:185px}.download-phone.center{align-self:flex-start}@media(max-width:700px){.download-seven{padding-top:64px}.download-seven-phones{height:320px}.download-phone.side{display:none}.download-phone.center{width:190px}.download-seven-stores{flex-wrap:wrap}}
 .download-seven{background:#f8f8f8;border:0;padding:58px 24px 0;color:#171717}.download-seven-inner{max-width:1150px}.download-seven-label{color:#171717;border-color:#dedede;font-size:10px;padding:2px 8px}.download-seven h2{color:#171717;font-size:clamp(30px,4vw,48px);line-height:1.15;margin:28px auto 0}.download-seven-stores{gap:18px;margin:46px 0 82px}.download-seven-stores a{display:flex;align-items:center;gap:8px;background:#050505;color:white;border-radius:5px;padding:5px 12px;min-width:152px;height:44px;text-align:left;box-sizing:border-box;font:600 19px/1 Arial,sans-serif}.download-seven-stores a span{margin:0}.store-text{display:flex;flex-direction:column;gap:2px}.store-text small{font:10px/1 Arial,sans-serif}.store-icon{font-size:22px}.play-icon{font-size:25px;color:#23d8b0}.download-seven-phones{height:450px;gap:14px;align-items:flex-end;border-bottom:1px solid #ddd}.download-phone,.download-phone.side{position:relative;width:285px;height:450px;border:10px solid #252525;border-bottom:0;border-radius:46px 46px 0 0;box-shadow:0 0 0 2px #555;background:#f3f3f3;box-sizing:border-box}.download-phone.side{height:337px}.download-phone.center{align-self:auto}.download-phone:before{content:'';position:absolute;z-index:1;top:8px;left:50%;transform:translateX(-50%);width:82px;height:24px;border-radius:20px;background:#202020}.download-phone img{width:100%;height:100%;padding-top:36px;box-sizing:border-box;object-fit:cover;object-position:top}.download-phone.side:last-child img{object-position:center top}@media(max-width:700px){.download-seven{padding-top:55px}.download-seven-stores{margin:38px 0 55px}.download-seven-phones{height:350px}.download-phone.center{height:350px;width:220px}.download-phone.side{display:none}}
 .download-seven{background:#14161b;color:#f4f5f7}.download-seven-label{color:#ffa20b;border-color:rgba(255,162,11,.5)}.download-seven h2{color:#f4f5f7}.download-seven-stores a{background:transparent;padding:0;min-width:0;height:56px}.download-seven-stores a img{display:block;width:auto;height:56px}.download-seven-phones{border-color:rgba(255,255,255,.09);overflow:visible}.download-phone,.download-phone.side{border:0;box-shadow:0 0 50px rgba(255,162,11,.18)}.download-seven{overflow:hidden}
-.download-seven-stores a{box-shadow:0 14px 18px -10px rgba(255,162,11,.3);border-radius:7px}
+.download-seven-stores a{box-shadow:0 14px 18px -10px rgba(255,162,11,.08);border-radius:7px}
 /* cyrillic-ext */
 @font-face {
   font-family: 'Inter';
@@ -825,7 +825,7 @@ html:not(.dark) body {
   .download-rating-stars { color: #c5ceda; }
   .download-rating-fill { color: #df8000; }
   .download-seven-phones { border-color: var(--color-border); }
-  .download-seven .download-phone img { filter: drop-shadow(0 18px 34px rgb(16 17 21 / 25%)); }
+  .download-seven .download-phone img { filter: drop-shadow(0 18px 34px #df7e0041); }
 
   .site-footer { background-color: var(--color-card); }
   .site-footer, .site-footer-legal { border-color: var(--color-border); }
@@ -1225,7 +1225,7 @@ main :is(h2, h3) { font-weight: 800; }
   height: auto;
   padding: 0;
   object-fit: fill;
-  filter: drop-shadow(0 0 32px #101115);
+  filter: drop-shadow(0 0 32px #000000);
 }
 
 /* Header: hamburger menu below 850px. */
