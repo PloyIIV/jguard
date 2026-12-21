@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import type { CSSProperties } from 'react';
 
 // Coordinates in the blueprint viewBox. The three branches join the avenue at different points.
+const viewBox = [1314, 817];
 const gate = [570, 635];
 const stops = [
   { position: [551, 511], junction: [751, 547], arrival: 0.30 },
@@ -9,12 +10,18 @@ const stops = [
   { position: [959, 404], junction: [1001, 418], arrival: 0.93 },
 ];
 const checkpoints = [{ position: gate, arrival: 0 }, ...stops];
-const patrolPath = [
-  `M${gate}`,
-  ...stops.map(({ junction, position }, index) =>
-    `L${junction} L${position}${index === stops.length - 1 ? '' : ' L' + junction}`
-  ),
-].join(' ');
+// Percentages resolve against the SVG viewBox, not the comet's rendered bounds.
+// This keeps the route in the same coordinate system as the map at every size.
+const patrolPosition = ([x, y]: number[]) =>
+  `${x / viewBox[0] * 100}% ${y / viewBox[1] * 100}%`;
+
+const patrolPositions = {
+  '--patrol-gate': patrolPosition(gate),
+  ...Object.fromEntries(stops.flatMap(({ position, junction }, index) => [
+    [`--patrol-stop-${index + 1}`, patrolPosition(position)],
+    [`--patrol-junction-${index + 1}`, patrolPosition(junction)],
+  ])),
+} as CSSProperties;
 
 // Delayed samples follow the same road as the head, including the tight turns.
 const trail = Array.from({ length: 20 }, (_, i) => (i + 1) / 20);
@@ -23,7 +30,7 @@ function PatrolComet() {
   return (
     <g
       className="patrol-comet"
-      style={{ '--patrol-path': `path("${patrolPath}")` } as CSSProperties}
+      style={patrolPositions}
     >
       {trail.map((age) => (
         <ellipse
@@ -45,7 +52,7 @@ function PatrolArtwork() {
   return (
     <svg
       className="landing-hero-artwork"
-      viewBox="0 0 1314 817"
+      viewBox={`0 0 ${viewBox.join(" ")}`}
       aria-hidden="true"
       focusable="false"
     >

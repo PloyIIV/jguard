@@ -857,15 +857,14 @@ html:not(.dark) .landing-hero-artwork {
   mix-blend-mode: screen;
 }
 .patrol-comet :is(.patrol-trail, .patrol-light) {
-  transform-box: fill-box;
-  offset-path: var(--patrol-path);
-  offset-anchor: center;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  translate: var(--patrol-gate);
 }
 .patrol-trail {
   --at-stop: 0;
 }
 .patrol-light {
-  offset-rotate: 0deg;
   filter: drop-shadow(0 0 3px #fff7df88);
 }
 @media (max-width: 1120px) {
@@ -931,6 +930,10 @@ html:not(.dark) .landing-hero-artwork {
   .patrol-trail, .patrol-light {
     animation: patrol-travel var(--patrol-cycle) linear infinite;
   }
+  .patrol-trail {
+    animation: patrol-travel var(--patrol-cycle) linear infinite,
+               patrol-trail-direction var(--patrol-cycle) steps(1, end) infinite;
+  }
   .patrol-pin {
     animation: patrol-arrival var(--patrol-cycle) ease-in-out var(--arrival) infinite;
   }
@@ -950,15 +953,30 @@ html:not(.dark) .landing-hero-artwork {
   20% { transform: scaleX(.28); }
   to { transform: translateX(100%) scaleX(.28); }
 }
-/* The head waits at each stop while the tail catches up and fades. */
+/* Travel through the actual SVG junctions at constant speed between stops.
+   Using viewBox-relative translations avoids CSS motion-path scaling differences. */
 @keyframes patrol-travel {
-  0% { offset-distance: 0%; opacity: 0; }
-  2%, 6% { offset-distance: 0%; opacity: var(--at-stop, 1); }
+  0% { translate: var(--patrol-gate); opacity: 0; }
+  2%, 6% { translate: var(--patrol-gate); opacity: var(--at-stop, 1); }
   6.5%, 29.5%, 36.5%, 60.5%, 67.5%, 92.5% { opacity: 1; }
-  30%, 36% { offset-distance: 29.515%; opacity: var(--at-stop, 1); }
-  61%, 67% { offset-distance: 63.882%; opacity: var(--at-stop, 1); }
-  93%, 97% { offset-distance: 100%; opacity: var(--at-stop, 1); }
-  100% { offset-distance: 100%; opacity: 0; }
+  17.942% { translate: var(--patrol-junction-1); }
+  30%, 36% { translate: var(--patrol-stop-1); opacity: var(--at-stop, 1); }
+  46.787% { translate: var(--patrol-junction-1); }
+  49.3983% { translate: var(--patrol-junction-2); }
+  61%, 67% { translate: var(--patrol-stop-2); opacity: var(--at-stop, 1); }
+  78.4809% { translate: var(--patrol-junction-2); }
+  90.6745% { translate: var(--patrol-junction-3); }
+  93%, 97% { translate: var(--patrol-stop-3); opacity: var(--at-stop, 1); }
+  100% { translate: var(--patrol-stop-3); opacity: 0; }
+}
+/* Orient the elliptical trail along each straight road segment. */
+@keyframes patrol-trail-direction {
+  0%, 6% { rotate: -25.93deg; }
+  17.942%, 36% { rotate: 10.20deg; }
+  46.787% { rotate: -26.57deg; }
+  49.3983%, 67% { rotate: 12.96deg; }
+  78.4809% { rotate: -27.45deg; }
+  90.6745%, 100% { rotate: 18.43deg; }
 }
 @keyframes patrol-arrival {
   0%, 2.6%, 4.4%, 100% { transform: scale(1); }
