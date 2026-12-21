@@ -3,36 +3,10 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitcher } from '@/components/LocaleSwitcher';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { applyTheme, darkQuery, readThemePreference, resolveTheme, saveThemePreference, THEME_STORAGE_KEY, type Theme } from './theme';
 
 type SiteHeaderProps = { page: 'home' | 'jcenter' | 'about' | 'contact' };
-
-type Theme = 'light' | 'dark';
-const THEMES = ['light', 'dark'] as const;
-const THEME_STORAGE_KEY = 'jguard-theme';
-
-function readStored<T extends string>(key: string, allowed: readonly T[]): T | null {
-  try {
-    const value = window.localStorage.getItem(key);
-    return value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeStored(key: string, value: string) {
-  try {
-    window.localStorage.setItem(key, value);
-  } catch {
-    // Storage can be unavailable (private mode, blocked cookies); the toggle still works for this visit.
-  }
-}
-
-const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)');
-
-function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle('dark', theme === 'dark');
-}
 
 function SunIcon() {
   return (
@@ -94,8 +68,8 @@ export function SiteHeader({ page }: SiteHeaderProps) {
     };
   }, [menuOpen]);
 
-  useEffect(() => {
-    const initialTheme = readStored(THEME_STORAGE_KEY, THEMES) ?? (darkQuery().matches ? 'dark' : 'light');
+  useLayoutEffect(() => {
+    const initialTheme = resolveTheme();
     setTheme(initialTheme);
     applyTheme(initialTheme);
     setMounted(true);
@@ -103,7 +77,7 @@ export function SiteHeader({ page }: SiteHeaderProps) {
     // Follow the OS theme while the user has not picked one explicitly.
     const media = darkQuery();
     const onSystemThemeChange = (event: MediaQueryListEvent) => {
-      if (readStored(THEME_STORAGE_KEY, THEMES)) return;
+      if (readThemePreference()) return;
       const next: Theme = event.matches ? 'dark' : 'light';
       setTheme(next);
       applyTheme(next);
@@ -128,7 +102,7 @@ export function SiteHeader({ page }: SiteHeaderProps) {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
     applyTheme(next);
-    writeStored(THEME_STORAGE_KEY, next);
+    saveThemePreference(next);
   };
 
   const links = [
