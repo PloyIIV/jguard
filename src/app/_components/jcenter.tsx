@@ -521,7 +521,7 @@ export function JcenterContact() {
               {t("cta")}
             </RevealHeading>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
-              <Link className={"btn-d"} href={"/contact"}>
+              <Link className="btn-p" href={"/contact"}>
                 {t("contact")}
                 <svg
                   className={"ico"}

@@ -409,8 +409,8 @@ summary::-webkit-details-marker{display:none}
 details[open] .plus{transform:rotate(45deg)}
 .plus{transition:transform .2s}
 .card{background:#1c1f27;border:1px solid rgba(255,255,255,.09);border-radius:24px}
-.btn-p{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#ffa20b;color:#14161b;font-size:16px;font-weight:600;text-decoration:none;border:2px solid #ffa20b}
-.btn-p:hover{background:#ffb338;border-color:#ffb338;color:#14161b}
+.btn-p{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:linear-gradient(175deg,#ffcb72,#ffb53e 10%,#ffa20b 72%,#db8500) border-box;color:#14161b;font-size:16px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn-p:hover{filter:brightness(1.06);color:#14161b}
 .btn-s{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:transparent;color:#f4f5f7;font-size:16px;font-weight:600;text-decoration:none;border:2px solid rgba(255,255,255,.28)}
 .btn-s:hover{border-color:#ffa20b;color:#ffa20b}
 .btn-d{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#14161b;color:#f4f5f7;font-size:16px;font-weight:600;text-decoration:none;border:2px solid #14161b}
@@ -734,12 +734,12 @@ html:not(.dark) body {
   .landing-hero-inner h1 { color: var(--day-ink); }
   .landing-hero-inner h1 span, .jcenter-hero-copy h1 span:last-child { color: var(--day-accent); }
   .landing-hero-inner p, .jcenter-hero-copy p, .contact-hero p { color: var(--color-copy); }
-  .landing-hero-features, .contact-banner .btn-d + .btn-d {
+  .landing-hero-features, .contact-banner :is(.btn-p, .btn-d) + .btn-d {
     background: var(--color-card);
     border-color: #9ba9ba;
     color: var(--day-ink);
   }
-  .landing-hero-features:hover, .contact-banner .btn-d + .btn-d:hover {
+  .landing-hero-features:hover, .contact-banner :is(.btn-p, .btn-d) + .btn-d:hover {
     color: var(--day-accent);
     border-color: currentColor;
   }
@@ -784,12 +784,12 @@ html:not(.dark) body {
   .faq-contact-action, .faq-list, .faq-item, .about-mission-row { border-color: var(--color-border); }
   .faq-item[open] :is(summary, .faq-chevron) { color: var(--day-link); }
   .faq-item summary:focus-visible { outline-color: var(--day-ink); }
-  .btn-p, .contact-banner .btn-d:first-child {
+  .contact-banner .btn-d:first-child {
     background: var(--hero-gold);
     border-color: var(--hero-gold);
     color: #14161b;
   }
-  .btn-p:hover, .contact-banner .btn-d:first-child:hover {
+  .contact-banner .btn-d:first-child:hover {
     background: #ffdc4c;
     border-color: #ffdc4c;
   }

@@ -23,7 +23,7 @@ export interface BentoFeaturesProps extends Omit<React.HTMLAttributes<HTMLElemen
   accent?: string;
   /** Your mark, shown on the highlighted tiles (defaults to a simple glyph) */
   logo?: React.ReactNode;
-  /** Label next to the pulsing dot on the gauge card */
+  attendanceLabels?: [string, string, string];
   liveLabel?: string;
   /** Label of the button on the action card */
   actionLabel?: string;
@@ -61,7 +61,7 @@ const mix = (pct: number, other: string) =>
   `color-mix(in srgb, var(--bf-accent) ${pct}%, ${other})`;
 
 const STYLES = `
-@keyframes bf-ping { 0% { transform: scale(1); opacity: .6 } 75%, 100% { transform: scale(2.4); opacity: 0 } }
+@keyframes bf-letter { 0%, 100% { transform: translateY(4px) } 50% { transform: translateY(-5px) } }
 @keyframes bf-halo { 0%, 100% { transform: scale(1); opacity: 1 } 50% { transform: scale(1.09); opacity: .55 } }
 @keyframes bf-scan { 0%, 100% { transform: translateY(-53px) } 50% { transform: translateY(53px) } }
 @keyframes bf-dash { from { stroke-dashoffset: 116 } to { stroke-dashoffset: 0 } }
@@ -219,106 +219,53 @@ function ConnectArt({ logo }: { logo: React.ReactNode }) {
   );
 }
 
-/* ----------------------------------- 2 · live gauge ----------------------------------- */
+/* ----------------------------------- 2 · attendance ----------------------------------- */
 
-const GAUGE = { cx: 130, cy: 132, r: 92, segments: 5 };
-
-function gaugePoint(deg: number, r: number) {
-  const a = (deg * Math.PI) / 180;
-  // Trig results can differ in their last digits between Node and the browser.
-  return [
-    (GAUGE.cx + r * Math.cos(a)).toFixed(4),
-    (GAUGE.cy + r * Math.sin(a)).toFixed(4),
-  ] as const;
+function GoldGradient({ id }: { id: string }) {
+  return (
+    <linearGradient id={id} x1="0%" y1="0%" x2="18%" y2="100%">
+      <stop stopColor="#ffcb72" />
+      <stop offset=".1" stopColor="#ffb53e" />
+      <stop offset=".72" stopColor="#ffa20b" />
+      <stop offset="1" stopColor="#db8500" />
+    </linearGradient>
+  );
 }
 
-function GaugeArt({ value, liveLabel }: { value: number; liveLabel: string }) {
-  const span = 180 / GAUGE.segments;
-  const fade = "linear-gradient(to bottom, #000 62%, transparent 98%)";
-  const shades = [mix(62, "#052e16"), mix(80, "#052e16"), "var(--bf-accent)", mix(82, "#fff"), mix(62, "#fff")];
+const ATTENDANCE_BADGES = [
+  { x: 54, y: 32, icon: "M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M0-3v3l3 2" },
+  { x: 232, y: 64, icon: "M0-6H-5V6H0M-1 0H7M4-3L7 0 4 3" },
+  { x: 56, y: 169, icon: "M-6-4H6V6H-6ZM-3-6v4m6-4v4m-9 1H6M-3 2l2 2 4-4" },
+];
 
+function AttendanceArt({ labels, liveLabel }: { labels: string[]; liveLabel: string }) {
+  const gradientId = React.useId();
   return (
-    <div className="absolute inset-0">
-      <div className="absolute left-5 top-4 flex items-center gap-2 text-[13px] font-medium text-foreground/80">
-        <span className="relative flex h-2.5 w-2.5">
-          <span
-            data-bf-anim
-            className="absolute inset-0 rounded-full"
-            style={{ background: "var(--bf-accent)", animation: "bf-ping 1.8s cubic-bezier(0,0,.2,1) infinite" }}
-          />
-          <span className="relative h-2.5 w-2.5 rounded-full" style={{ background: "var(--bf-accent)" }} />
-        </span>
-        {liveLabel}
-      </div>
-
-      <div
-        className="absolute inset-x-0 bottom-0 flex justify-center"
-        style={{ maskImage: fade, WebkitMaskImage: fade }}
-      >
-        <svg viewBox="0 0 260 150" className="w-[290px] max-w-[94%] text-foreground" aria-hidden>
-          {shades.map((color, i) => {
-            const a0 = 180 + i * span + 1.2;
-            const a1 = 180 + (i + 1) * span - 1.2;
-            const [x0, y0] = gaugePoint(a0, GAUGE.r);
-            const [x1, y1] = gaugePoint(a1, GAUGE.r);
-            const lit = value * GAUGE.segments > i + 0.15;
-            return (
-              <path
-                key={i}
-                d={`M${x0} ${y0} A${GAUGE.r} ${GAUGE.r} 0 0 1 ${x1} ${y1}`}
-                fill="none"
-                strokeWidth="30"
-                style={{
-                  stroke: color,
-                  opacity: lit ? 1 : 0.26,
-                  transition: "opacity .7s ease",
-                }}
-              />
-            );
-          })}
-
-          <path
-            d={`M${GAUGE.cx - 70} ${GAUGE.cy} A70 70 0 0 1 ${GAUGE.cx + 70} ${GAUGE.cy} Z`}
-            className="fill-muted stroke-border"
-            strokeWidth="1"
-          />
-          {Array.from({ length: 13 }, (_, i) => {
-            const [x0, y0] = gaugePoint(180 + i * 15, 62);
-            const [x1, y1] = gaugePoint(180 + i * 15, i % 3 === 0 ? 54 : 58);
-            return (
-              <line
-                key={i}
-                x1={x0}
-                y1={y0}
-                x2={x1}
-                y2={y1}
-                stroke="currentColor"
-                strokeOpacity={i % 3 === 0 ? 0.35 : 0.18}
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-            );
-          })}
-          <path
-            d={`M${GAUGE.cx - 36} ${GAUGE.cy} A36 36 0 0 1 ${GAUGE.cx + 36} ${GAUGE.cy} Z`}
-            className="fill-card stroke-border"
-            strokeWidth="1"
-          />
-
-          <g transform={`translate(${GAUGE.cx} ${GAUGE.cy})`}>
-            <g
-              style={{
-                transform: `rotate(${-90 + value * 180}deg)`,
-                transition: "transform 1.25s cubic-bezier(.3,1.5,.5,1)",
-                filter: "drop-shadow(0 2px 3px rgba(0,0,0,.28))",
-              }}
-            >
-              <path d="M-4.5 0 L-1 -84 Q0 -87 1 -84 L4.5 0 Z" fill="currentColor" fillOpacity=".88" />
-            </g>
-            <circle r="9" className="fill-card" stroke="currentColor" strokeOpacity=".8" strokeWidth="3" />
-          </g>
-        </svg>
-      </div>
+    <div className="bf-dotted-art">
+      <svg width="100%" height="100%" viewBox="0 0 288 204" fill="none">
+        <defs><GoldGradient id={gradientId} /></defs>
+        <circle cx="144" cy="103" r="86" stroke="currentColor" strokeOpacity=".18" strokeDasharray="2 2.5" />
+        <path d="M84 146V88L144 40L204 88V146Z" fill={`url(#${gradientId})`} />
+        <path d="M84 106V88L144 40L204 88V106L144 143Z" fill="#7a3600" opacity=".28" />
+        <g data-bf-anim style={{ animation: "bf-letter 4s ease-in-out infinite" }}>
+          <rect x="96" y="62" width="96" height="82" rx="6" fill="var(--bf-inset)" stroke="currentColor" strokeOpacity=".13" />
+          <text x="104" y="78" fill="currentColor" fontSize="12" fontWeight="600">08:00 – 17:00</text>
+          <text x="104" y="92" fill="currentColor" fontSize="9" opacity=".8">{liveLabel}</text>
+          <path d="M105 100H164M105 106H145" stroke="currentColor" strokeOpacity=".16" strokeWidth="3" strokeLinecap="round" />
+          <path d="M98 126H190M98 131H190" stroke="currentColor" strokeOpacity=".12" />
+        </g>
+        <path d="M84 106L144 142L204 106V154Q204 163 195 163H93Q84 163 84 154Z" fill={`url(#${gradientId})`} stroke="#ffcb72" strokeOpacity=".6" strokeLinejoin="round" />
+        {ATTENDANCE_BADGES.map(({ x, y, icon }, i) => (
+          <foreignObject key={x} x={x - 45} y={y - 13} width="90" height="26">
+            <span className="bf-art-badge">
+              <svg width="16" height="16" viewBox="-8 -8 16 16" fill="none" stroke="currentColor" strokeLinejoin="round" opacity=".8">
+                <path d={icon} />
+              </svg>
+              <span>{labels[i]}</span>
+            </span>
+          </foreignObject>
+        ))}
+      </svg>
     </div>
   );
 }
@@ -383,9 +330,9 @@ function ActionArt({ label }: { label: string }) {
 /* ------------------------------------ 4 · personal data protection ------------------------------------ */
 
 const PRIVACY_BADGES = [
-  { x: -64, y: -61, width: 72, icon: "M-5-6H5V6H-5ZM-3-3H3M-3 0H3M-3 3H1" },
-  { x: 64, y: -46, width: 82, icon: "M-7 0Q0-10 7 0Q0 10-7 0ZM-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0" },
-  { x: -61, y: 51, width: 72, icon: "M-5-1H5V6H-5ZM-3-1V-4a3 3 0 0 1 6 0V-1M0 2V4" },
+  { x: -64, y: -61, icon: "M-5-6H5V6H-5ZM-3-3H3M-3 0H3M-3 3H1" },
+  { x: 64, y: -46, icon: "M-7 0Q0-10 7 0Q0 10-7 0ZM-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0" },
+  { x: -61, y: 51, icon: "M-5-1H5V6H-5ZM-3-1V-4a3 3 0 0 1 6 0V-1M0 2V4" },
 ];
 
 function PrivacyArt({ labels }: { labels: string[] }) {
@@ -393,15 +340,10 @@ function PrivacyArt({ labels }: { labels: string[] }) {
   const gradientId = React.useId();
   const shield = "M0-71 59-50V0Q59 47 0 72Q-59 47-59 0V-50Z";
   return (
-    <div className="bf-privacy">
+    <div className="bf-dotted-art">
       <svg width="100%" height="100%" viewBox="-112 -107 224 214" fill="none">
         <defs>
-          <linearGradient id={gradientId} x1="0%" y1="0%" x2="18%" y2="100%">
-            <stop stopColor="#ffcb72" />
-            <stop offset=".1" stopColor="#ffb53e" />
-            <stop offset=".72" stopColor="#ffa20b" />
-            <stop offset="1" stopColor="#db8500" />
-          </linearGradient>
+          <GoldGradient id={gradientId} />
           <clipPath id={clipId}><path d={shield} /></clipPath>
         </defs>
         <circle r="87" stroke="currentColor" strokeOpacity=".22" strokeDasharray="2 2.5" />
@@ -415,30 +357,29 @@ function PrivacyArt({ labels }: { labels: string[] }) {
           </g>
         </g>
         <path fill="#2a2e39" fillRule="evenodd" d="M-5 5a11 11 0 1 1 10 0L7 20H-7ZM-4-5a4 4 0 1 0 8 0 4 4 0 1 0-8 0" />
-        {PRIVACY_BADGES.map(({ x, y, width, icon }, i) => (
-          <g key={x} transform={`translate(${x} ${y})`}>
-            <rect x={-width / 2} y="-12" width={width} height="24" rx="12" fill="var(--bf-inset)" stroke="currentColor" strokeOpacity=".12" />
-            <path d={icon} transform={`translate(${14 - width / 2} 0) scale(.85)`} stroke="currentColor" strokeLinejoin="round" opacity=".75" />
-            <text x="8" y="4" textAnchor="middle" fill="currentColor" fontSize="11" fontWeight="500">{labels[i]}</text>
-          </g>
-        ))}
         <circle cx="57" cy="62" r="13" fill="currentColor" stroke="var(--color-card)" strokeWidth="2" />
         <path d="m52 62 3 3 6-6" stroke="var(--color-card)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
+      {/* {PRIVACY_BADGES.map(({ x, y, icon }, i) => (
+        <span key={x} className="bf-privacy-badge" style={{ transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))` }}>
+          <svg width="16" height="16" viewBox="-8 -8 16 16" fill="none" stroke="currentColor" strokeLinejoin="round" opacity=".8">
+            <path d={icon} />
+          </svg>
+          <span>{labels[i]}</span>
+        </span>
+      ))} */}
     </div>
   );
 }
 
 /* ------------------------------------ 5 · data flow ------------------------------------ */
 
-const FLOW: Array<{ chip?: { x: number; y: number; w: number; color: string }; d: string; dot: [number, number] }> = [
+const FLOW: Array<{ chip: { x: number; y: number; w: number; color: string }; d: string; dot: [number, number] }> = [
   { chip: { x: 26, y: 50, w: 100, color: "#f59e0b" }, d: "M126 62H150Q160 62 160 72V84Q160 94 170 94H196", dot: [126, 62] },
   { chip: { x: 316, y: 26, w: 108, color: "#f97316" }, d: "M316 38H300Q290 38 290 48V78Q290 88 280 88H264", dot: [316, 38] },
   { chip: { x: 328, y: 96, w: 110, color: "#22c55e" }, d: "M328 108H264", dot: [328, 108] },
-  { chip: { x: 328, y: 160, w: 86, color: "#8b5cf6" }, d: "M328 172H300Q290 172 290 162V138Q290 128 280 128H264", dot: [328, 172] },
+  { chip: { x: 328, y: 160, w: 102, color: "#8b5cf6" }, d: "M328 172H300Q290 172 290 162V138Q290 128 280 128H264", dot: [328, 172] },
   { chip: { x: 14, y: 150, w: 110, color: "#ef4444" }, d: "M124 162H150Q160 162 160 152V132Q160 122 170 122H196", dot: [124, 162] },
-  { d: "M150 20H220Q230 20 230 30V74", dot: [150, 20] },
-  { d: "M84 108H196", dot: [84, 108] },
 ];
 
 function FlowArt({ labels, logo }: { labels: string[]; logo: React.ReactNode }) {
@@ -474,40 +415,38 @@ function FlowArt({ labels, logo }: { labels: string[]; logo: React.ReactNode }) 
           </g>
         ))}
 
-        {FLOW.map((item, i) =>
-          item.chip ? (
-            <g key={`chip-${i}`}>
-              <rect
-                x={item.chip.x}
-                y={item.chip.y}
-                width={item.chip.w}
-                height="24"
-                rx="12"
-                className="fill-card"
-              />
-              <rect
-                x={item.chip.x}
-                y={item.chip.y}
-                width={item.chip.w}
-                height="24"
-                rx="12"
-                fill={item.chip.color}
-                fillOpacity=".16"
-              />
-              <text
-                x={item.chip.x + item.chip.w / 2}
-                y={item.chip.y + 12.5}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontSize="11.5"
-                fontWeight="500"
-                style={{ fill: `color-mix(in srgb, ${item.chip.color} var(--bf-chip-tint, 76%), currentColor)` }}
-              >
-                {labels[i]}
-              </text>
-            </g>
-          ) : null
-        )}
+        {FLOW.map((item, i) => (
+          <g key={`chip-${i}`}>
+            <rect
+              x={item.chip.x}
+              y={item.chip.y}
+              width={item.chip.w}
+              height="24"
+              rx="12"
+              className="fill-card"
+            />
+            <rect
+              x={item.chip.x}
+              y={item.chip.y}
+              width={item.chip.w}
+              height="24"
+              rx="12"
+              fill={item.chip.color}
+              fillOpacity=".16"
+            />
+            <text
+              x={item.chip.x + item.chip.w / 2}
+              y={item.chip.y + 12.5}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize="13"
+              fontWeight="500"
+              style={{ fill: `color-mix(in srgb, ${item.chip.color} var(--bf-chip-tint, 76%), currentColor)` }}
+            >
+              {labels[i]}
+            </text>
+          </g>
+        ))}
 
         <rect
           data-bf-anim
@@ -531,7 +470,6 @@ function FlowArt({ labels, logo }: { labels: string[]; logo: React.ReactNode }) 
 
 /* -------------------------------------- component -------------------------------------- */
 
-const GAUGE_SEQUENCE = [0.74, 0.52, 0.88, 0.63];
 
 export function BentoFeatures({
   heading = (
@@ -544,6 +482,7 @@ export function BentoFeatures({
   features,
   accent = "#22c55e",
   logo,
+  attendanceLabels = ["Clock in", "Clock out", "Leave"],
   liveLabel = "Live tracking",
   actionLabel = "Export report",
   privacyLabels = ["Collect", "Use", "Store"],
@@ -555,7 +494,6 @@ export function BentoFeatures({
 }: BentoFeaturesProps) {
   const ref = React.useRef<HTMLElement>(null);
   const [inView, setInView] = React.useState(false);
-  const [gauge, setGauge] = React.useState(0.12);
 
   React.useEffect(() => {
     const el = ref.current;
@@ -570,28 +508,12 @@ export function BentoFeatures({
     return () => io.disconnect();
   }, []);
 
-  React.useEffect(() => {
-    if (!inView) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let i = 0;
-    const first = window.setTimeout(() => setGauge(GAUGE_SEQUENCE[0]), 350);
-    if (still) return () => window.clearTimeout(first);
-    const id = window.setInterval(() => {
-      i = (i + 1) % GAUGE_SEQUENCE.length;
-      setGauge(GAUGE_SEQUENCE[i]);
-    }, 2700);
-    return () => {
-      window.clearTimeout(first);
-      window.clearInterval(id);
-    };
-  }, [inView]);
-
   const copy = { ...DEFAULT_COPY, ...features };
   const mark = logo ?? <DefaultLogo />;
 
   const cards: Array<{ key: BentoFeatureKey; wide: boolean; art: React.ReactNode }> = [
     { key: "connect", wide: false, art: <ConnectArt logo={mark} /> },
-    { key: "performance", wide: false, art: <GaugeArt value={gauge} liveLabel={liveLabel} /> },
+    { key: "performance", wide: false, art: <AttendanceArt labels={attendanceLabels} liveLabel={liveLabel} /> },
     { key: "action", wide: false, art: <ActionArt label={actionLabel} /> },
     { key: "assets", wide: true, art: <PrivacyArt labels={privacyLabels} /> },
     { key: "flow", wide: true, art: <FlowArt labels={flowLabels} logo={mark} /> },
@@ -632,7 +554,7 @@ export function BentoFeatures({
               <div aria-hidden="true" className={cn("relative w-full overflow-hidden", card.wide ? "h-[214px]" : "h-[204px]")}>
                 {card.art}
               </div>
-              <div className="relative px-6 pb-6 pt-1">
+              <div className={cn("relative px-6 pb-6 pt-1", card.key === "performance" && "bf-attendance-copy")}>
                 <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.01em]" style={{ fontFamily }}>
                   {copy[card.key].title}
                 </h3>

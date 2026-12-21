@@ -41,6 +41,7 @@
   },
   "Features": {
     "heading": "Key features",
+    "attendance": { "clockIn": "Clock in", "clockOut": "Clock out", "leave": "Leave" },
     "liveLabel": "Live attendance",
     "actionLabel": "Write report",
     "steps": {
@@ -55,8 +56,8 @@
       "description": "Check visitors in, print passes and scan QR codes on departure. See how many people visited and how many are still on site."
     },
     "performance": {
-      "title": "Time and attendance",
-      "description": "Record clock-ins and clock-outs in real time with site location checks and a live photo. Handle missed entries and staff transfers between sites."
+      "title": "Attendance & leave",
+      "description": "Clock in and out in real time with a location check and a live photo. Request leave in the app and include a reason and supporting documents for HR to review."
     },
     "action": {
       "title": "Daily reports",

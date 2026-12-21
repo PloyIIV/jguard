@@ -1,3 +1,17 @@
+.bf-attendance-copy {
+  container-type: inline-size;
+}
+
+.bf-attendance-copy h3 {
+  font-size: min(17px, 7.4cqi);
+}
+
+@media (min-width: 768px) and (max-width: 990px) {
+  .bf-root .bf-attendance-copy {
+    padding-inline: clamp(10px, 10vw - 67px, 24px);
+  }
+}
+
 .bf-root,
 .bf-root * {
   box-sizing: border-box;
@@ -12,17 +26,17 @@
   margin-top: .375rem;
 }
 
-.bf-privacy {
+.bf-dotted-art {
   --bf-inset: #101219;
   position: relative;
   height: 100%;
 }
 
-html:not(.dark) .bf-privacy {
+html:not(.dark) .bf-dotted-art {
   --bf-inset: #fff;
 }
 
-.bf-privacy::before {
+.bf-dotted-art::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -31,8 +45,30 @@ html:not(.dark) .bf-privacy {
   opacity: .19;
 }
 
-.bf-privacy svg {
+.bf-dotted-art svg {
   position: relative;
+}
+
+.bf-privacy-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.bf-art-badge,
+.bf-privacy-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 90px;
+  height: 26px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 13px;
+  background: var(--bf-inset);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
 }
 
 .bf-root .bf-policy {

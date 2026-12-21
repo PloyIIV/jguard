@@ -122,6 +122,7 @@ export function LandingFeatures() {
       heading={t("heading")}
       accent="#ffa20b"
       logo={<img src="/assets/c2ca6c203f732197.png" alt="" width="44" height="44" style={{ borderRadius: 10 }} />}
+      attendanceLabels={[t("attendance.clockIn"), t("attendance.clockOut"), t("attendance.leave")]}
       liveLabel={t("liveLabel")}
       actionLabel={t("actionLabel")}
       privacyLabels={[t("assets.collection"), t("assets.use"), t("assets.storage")]}
