@@ -11,7 +11,7 @@ export type BentoFeatureKey = "connect" | "performance" | "action" | "assets" | 
 
 export interface BentoFeatureCopy {
   title: string;
-  description: string;
+  description: React.ReactNode;
 }
 
 export interface BentoFeaturesProps extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
@@ -28,7 +28,7 @@ export interface BentoFeaturesProps extends Omit<React.HTMLAttributes<HTMLElemen
   /** Label of the button on the action card */
   actionLabel?: string;
   /** Five chip labels on the flow card */
-  leaveLabels?: [string, string, string];
+  privacyLabels?: [string, string, string];
   flowLabels?: [string, string, string, string, string];
   /** Font stack for the headline and card titles */
   fontFamily?: string;
@@ -48,8 +48,8 @@ const DEFAULT_COPY: Record<BentoFeatureKey, BentoFeatureCopy> = {
     description: "Export a clean report and skip the spreadsheets and the shoebox of receipts.",
   },
   assets: {
-    title: "All your assets, unboxed",
-    description: "Stocks, ETFs, cash and digital assets, side by side in a single portfolio.",
+    title: "Personal data protection (PDPA)",
+    description: "JGUARD’s privacy policy explains what personal data we collect, how we use it and how we store it.",
   },
   flow: {
     title: "Runs while you're busy",
@@ -380,35 +380,42 @@ function ActionArt({ label }: { label: string }) {
   );
 }
 
-/* ------------------------------------ 4 · leave requests ------------------------------------ */
+/* ------------------------------------ 4 · personal data protection ------------------------------------ */
 
-const LEAVE_BADGES = [
-  { x: -64, y: -61, width: 72, icon: "M-2-6h4v4h4v4H2v4h-4V2h-4v-4h4Z" },
-  { x: 64, y: -46, width: 82, icon: "M-6-4H6V6H-6ZM-3-6v4m6-4v4m-9 1H6" },
-  { x: -61, y: 51, width: 72, icon: "M-6 0a6 6 0 0 1 12 0ZM0 0v4a2 2 0 0 1-4 0M0-6v-1" },
+const PRIVACY_BADGES = [
+  { x: -64, y: -61, width: 72, icon: "M-5-6H5V6H-5ZM-3-3H3M-3 0H3M-3 3H1" },
+  { x: 64, y: -46, width: 82, icon: "M-7 0Q0-10 7 0Q0 10-7 0ZM-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0" },
+  { x: -61, y: 51, width: 72, icon: "M-5-1H5V6H-5ZM-3-1V-4a3 3 0 0 1 6 0V-1M0 2V4" },
 ];
 
-function LeaveArt({ labels }: { labels: string[] }) {
+function PrivacyArt({ labels }: { labels: string[] }) {
   const clipId = React.useId();
+  const gradientId = React.useId();
   const shield = "M0-71 59-50V0Q59 47 0 72Q-59 47-59 0V-50Z";
   return (
-    <div className="bf-leave">
+    <div className="bf-privacy">
       <svg width="100%" height="100%" viewBox="-112 -107 224 214" fill="none">
         <defs>
+          <linearGradient id={gradientId} x1="0%" y1="0%" x2="18%" y2="100%">
+            <stop stopColor="#ffcb72" />
+            <stop offset=".1" stopColor="#ffb53e" />
+            <stop offset=".72" stopColor="#ffa20b" />
+            <stop offset="1" stopColor="#db8500" />
+          </linearGradient>
           <clipPath id={clipId}><path d={shield} /></clipPath>
         </defs>
         <circle r="87" stroke="currentColor" strokeOpacity=".22" strokeDasharray="2 2.5" />
         <path d={shield} fill="var(--color-card)" />
         <path d={shield} fill="#ffa20b" stroke="#ffa20b" opacity=".3" />
-        <path d={shield} transform="scale(.72)" fill="#ffa20b" />
+        <path d={shield} transform="scale(.72)" fill={`url(#${gradientId})`} />
         <g clipPath={`url(#${clipId})`}>
           <g data-bf-anim style={{ animation: "bf-scan 4s ease-in-out infinite" }}>
             <rect x="-60" width="120" height="24" fill="currentColor" opacity=".1" />
             <path d="M-60 0H60" stroke="currentColor" />
           </g>
         </g>
-        <path fill="#000" fillRule="evenodd" d="M-5 5a11 11 0 1 1 10 0L7 20H-7ZM-4-5a4 4 0 1 0 8 0 4 4 0 1 0-8 0" />
-        {LEAVE_BADGES.map(({ x, y, width, icon }, i) => (
+        <path fill="#2a2e39" fillRule="evenodd" d="M-5 5a11 11 0 1 1 10 0L7 20H-7ZM-4-5a4 4 0 1 0 8 0 4 4 0 1 0-8 0" />
+        {PRIVACY_BADGES.map(({ x, y, width, icon }, i) => (
           <g key={x} transform={`translate(${x} ${y})`}>
             <rect x={-width / 2} y="-12" width={width} height="24" rx="12" fill="var(--bf-inset)" stroke="currentColor" strokeOpacity=".12" />
             <path d={icon} transform={`translate(${14 - width / 2} 0) scale(.85)`} stroke="currentColor" strokeLinejoin="round" opacity=".75" />
@@ -427,9 +434,9 @@ function LeaveArt({ labels }: { labels: string[] }) {
 const FLOW: Array<{ chip?: { x: number; y: number; w: number; color: string }; d: string; dot: [number, number] }> = [
   { chip: { x: 26, y: 50, w: 100, color: "#f59e0b" }, d: "M126 62H150Q160 62 160 72V84Q160 94 170 94H196", dot: [126, 62] },
   { chip: { x: 316, y: 26, w: 108, color: "#f97316" }, d: "M316 38H300Q290 38 290 48V78Q290 88 280 88H264", dot: [316, 38] },
-  { chip: { x: 352, y: 96, w: 84, color: "#22c55e" }, d: "M352 108H264", dot: [352, 108] },
+  { chip: { x: 328, y: 96, w: 110, color: "#22c55e" }, d: "M328 108H264", dot: [328, 108] },
   { chip: { x: 328, y: 160, w: 86, color: "#8b5cf6" }, d: "M328 172H300Q290 172 290 162V138Q290 128 280 128H264", dot: [328, 172] },
-  { chip: { x: 58, y: 150, w: 66, color: "#ef4444" }, d: "M124 162H150Q160 162 160 152V132Q160 122 170 122H196", dot: [124, 162] },
+  { chip: { x: 14, y: 150, w: 110, color: "#ef4444" }, d: "M124 162H150Q160 162 160 152V132Q160 122 170 122H196", dot: [124, 162] },
   { d: "M150 20H220Q230 20 230 30V74", dot: [150, 20] },
   { d: "M84 108H196", dot: [84, 108] },
 ];
@@ -539,7 +546,7 @@ export function BentoFeatures({
   logo,
   liveLabel = "Live tracking",
   actionLabel = "Export report",
-  leaveLabels = ["Sick", "Personal", "Annual"],
+  privacyLabels = ["Collect", "Use", "Store"],
   flowLabels = ["Transactions", "Performance", "Payouts", "Holdings", "Prices"],
   fontFamily = '"Samsung Sharp Sans", "SamsungSharpSans", "Outfit", "Lexend", ui-sans-serif, system-ui, sans-serif',
   className,
@@ -586,7 +593,7 @@ export function BentoFeatures({
     { key: "connect", wide: false, art: <ConnectArt logo={mark} /> },
     { key: "performance", wide: false, art: <GaugeArt value={gauge} liveLabel={liveLabel} /> },
     { key: "action", wide: false, art: <ActionArt label={actionLabel} /> },
-    { key: "assets", wide: true, art: <LeaveArt labels={leaveLabels} /> },
+    { key: "assets", wide: true, art: <PrivacyArt labels={privacyLabels} /> },
     { key: "flow", wide: true, art: <FlowArt labels={flowLabels} logo={mark} /> },
   ];
 

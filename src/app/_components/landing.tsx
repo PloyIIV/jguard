@@ -1,3 +1,4 @@
+import { company } from "./company-info";
 import { useTranslations } from "next-intl";
 import { RevealHeading } from "./reveal-heading";
 import { BentoFeatures } from "@/components/ui/animated-bento-features";
@@ -123,14 +124,19 @@ export function LandingFeatures() {
       logo={<img src="/assets/c2ca6c203f732197.png" alt="" width="44" height="44" style={{ borderRadius: 10 }} />}
       liveLabel={t("liveLabel")}
       actionLabel={t("actionLabel")}
-      leaveLabels={[t("assets.sick"), t("assets.personal"), t("assets.annual")]}
-      flowLabels={[t("steps.schedule"), t("steps.scan"), t("steps.photo"), t("steps.check"), t("steps.report")]}
+      privacyLabels={[t("assets.collection"), t("assets.use"), t("assets.storage")]}
+      flowLabels={[t("steps.attendance"), t("steps.leave"), t("steps.reports"), t("steps.patrol"), t("steps.visitors")]}
       fontFamily="inherit"
       features={{
         connect: { title: t("connect.title"), description: t("connect.description") },
         performance: { title: t("performance.title"), description: t("performance.description") },
         action: { title: t("action.title"), description: t("action.description") },
-        assets: { title: t("assets.title"), description: t("assets.description") },
+        assets: {
+          title: t("assets.title"),
+          description: t.rich("assets.description", {
+            policy: (text) => <a className="bf-policy" href={company.privacyUrl}>{text}</a>,
+          }),
+        },
         flow: { title: t("flow.title"), description: t("flow.description") },
       }}
     />

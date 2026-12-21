@@ -44,11 +44,11 @@
     "liveLabel": "Live attendance",
     "actionLabel": "Write report",
     "steps": {
-      "schedule": "Schedule",
-      "scan": "Scan QR",
-      "photo": "Photo",
-      "check": "Check",
-      "report": "Report"
+      "attendance": "Clock in",
+      "leave": "Leave",
+      "reports": "Daily reports",
+      "patrol": "Checkpoints",
+      "visitors": "Visitor log"
     },
     "connect": {
       "title": "Visitor log",
@@ -63,15 +63,15 @@
       "description": "Dictate or type daily reports, add multiple photos and sort reports by category."
     },
     "assets": {
-      "sick": "Sick",
-      "personal": "Personal",
-      "annual": "Annual",
-      "title": "Leave requests",
-      "description": "Request leave in advance with a reason or supporting documents for HR approval. Managers can limit daily requests based on available cover."
+      "collection": "Collect",
+      "use": "Use",
+      "storage": "Store",
+      "title": "Personal data protection (PDPA)",
+      "description": "Under our privacy policy, we collect your personal data only when you choose to register and/or use our services through the JGUARD Platform. <policy>Read our privacy policy</policy>"
     },
     "flow": {
-      "title": "Patrol checkpoints",
-      "description": "Scan QR codes on a schedule and take a photo at each stop. In emergencies, officers can skip a checkpoint and record why. Managers can create unlimited routes and checkpoints, update them or reprint QR codes."
+      "title": "All-in-one app",
+      "description": "Clock in, request leave, write daily reports, check in at patrol checkpoints and log visitors in one app."
     }
   },
   "Footer": {

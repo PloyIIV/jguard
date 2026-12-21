@@ -12,17 +12,17 @@
   margin-top: .375rem;
 }
 
-.bf-leave {
+.bf-privacy {
   --bf-inset: #101219;
   position: relative;
   height: 100%;
 }
 
-html:not(.dark) .bf-leave {
+html:not(.dark) .bf-privacy {
   --bf-inset: #fff;
 }
 
-.bf-leave::before {
+.bf-privacy::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -31,6 +31,21 @@ html:not(.dark) .bf-leave {
   opacity: .19;
 }
 
-.bf-leave svg {
+.bf-privacy svg {
   position: relative;
+}
+
+.bf-root .bf-policy {
+  color: var(--bf-accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+html:not(.dark) .bf-root .bf-policy {
+  color: var(--day-link);
+}
+
+.bf-root .bf-policy:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
