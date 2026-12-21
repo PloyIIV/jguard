@@ -155,10 +155,12 @@ export function LandingHero() {
             </svg>
           </a>
           <a className="landing-hero-features" href="#features">
-            <svg width="1em" height="1em" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M4 2L18 10L4 18Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-            </svg>
-            {t("features")}
+            <span className="hero-features-label">
+              {t("features")}
+              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </span>
           </a>
         </div>
       </div>
