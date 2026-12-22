@@ -865,16 +865,39 @@ details[open] .plus {
   stroke-linejoin: round;
   flex: none;
 }
+.report-bento {
+  flex: 1 1 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+@media (min-width: 850px) {
+  .report-bento {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+  .report-bento .daily-report {
+    grid-row: span 2;
+    justify-content: center;
+  }
+  .daily-report .shot {
+    width: 100%;
+    max-width: 340px;
+    max-height: none;
+  }
+}
 .shot {
   background: #fff;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
-  height: 200px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  display: block;
+  align-self: center;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 200px;
   color: #a9afbd;
   font-size: 13px;
 }

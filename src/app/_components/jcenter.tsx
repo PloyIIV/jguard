@@ -229,14 +229,12 @@ export function JcenterOverview() {
 
 function ReportShot({ name, alt }: { name: "visitors" | "patrol" | "attendance" | "leave" | "daily"; alt: string }) {
   return (
-    <div className="shot" style={{ overflow: "hidden" }}>
-      <img
-        src={`/assets/jcenter-${name}-report.webp`}
-        alt={alt}
-        loading="lazy"
-        style={{ width: "100%", height: "100%", objectFit: "contain" }}
-      />
-    </div>
+    <img
+      className="shot"
+      src={`/assets/jcenter-${name}-report.webp`}
+      alt={alt}
+      loading="lazy"
+    />
   );
 }
 
@@ -326,92 +324,91 @@ export function JcenterFeatures() {
               </p>
             </div>
           </div>
-          <div
-            className={"card"}
-            style={{
-              flex: "1 1 340px",
-              minWidth: "0",
-              padding: "24px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "20px",
-            }}
-          >
-            <ReportShot name="daily" alt={t("daily.title")} />
+          <div className="report-bento">
             <div
-              style={{ display: "flex", flexDirection: "column", gap: "10px" }}
+              className="card daily-report"
+              style={{
+                minWidth: "0",
+                padding: "24px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "20px",
+              }}
             >
-              <h3
-                style={{
-                  margin: "0",
-                  fontSize: "22px",
-                  lineHeight: "1.4",
-                }}
+              <ReportShot name="daily" alt={t("daily.title")} />
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "10px" }}
               >
-                {t("daily.title")}
-              </h3>
-              <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
-                {t("daily.body")}
-              </p>
+                <h3
+                  style={{
+                    margin: "0",
+                    fontSize: "22px",
+                    lineHeight: "1.4",
+                  }}
+                >
+                  {t("daily.title")}
+                </h3>
+                <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
+                  {t("daily.body")}
+                </p>
+              </div>
             </div>
-          </div>
-          <div
-            className={"card"}
-            style={{
-              flex: "1 1 440px",
-              minWidth: "0",
-              padding: "24px",
-              display: "flex",
-              flexDirection: "column-reverse",
-              justifyContent: "space-between",
-              gap: "20px",
-            }}
-          >
-            <ReportShot name="attendance" alt={t("attendance.title")} />
             <div
-              style={{ display: "flex", flexDirection: "column", gap: "10px" }}
+              className={"card"}
+              style={{
+                minWidth: "0",
+                padding: "24px",
+                display: "flex",
+                flexDirection: "column-reverse",
+                justifyContent: "space-between",
+                gap: "20px",
+              }}
             >
-              <h3
-                style={{
-                  margin: "0",
-                  fontSize: "22px",
-                  lineHeight: "1.4",
-                }}
+              <ReportShot name="attendance" alt={t("attendance.title")} />
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "10px" }}
               >
-                {t("attendance.title")}
-              </h3>
-              <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
-                {t("attendance.body")}
-              </p>
+                <h3
+                  style={{
+                    margin: "0",
+                    fontSize: "22px",
+                    lineHeight: "1.4",
+                  }}
+                >
+                  {t("attendance.title")}
+                </h3>
+                <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
+                  {t("attendance.body")}
+                </p>
+              </div>
             </div>
-          </div>
-          <div
-            className={"card"}
-            style={{
-              flex: "1 1 440px",
-              minWidth: "0",
-              padding: "24px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "20px",
-            }}
-          >
-            <ReportShot name="leave" alt={t("leave.title")} />
             <div
-              style={{ display: "flex", flexDirection: "column", gap: "10px" }}
+              className={"card"}
+              style={{
+                minWidth: "0",
+                padding: "24px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "20px",
+              }}
             >
-              <h3
-                style={{
-                  margin: "0",
-                  fontSize: "22px",
-                  lineHeight: "1.4",
-                }}
+              <ReportShot name="leave" alt={t("leave.title")} />
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "10px" }}
               >
-                {t("leave.title")}
-              </h3>
-              <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
-                {t("leave.body")}
-              </p>
+                <h3
+                  style={{
+                    margin: "0",
+                    fontSize: "22px",
+                    lineHeight: "1.4",
+                  }}
+                >
+                  {t("leave.title")}
+                </h3>
+                <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
+                  {t("leave.body")}
+                </p>
+              </div>
             </div>
           </div>
         </div>
