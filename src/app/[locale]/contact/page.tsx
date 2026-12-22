@@ -1,3 +1,4 @@
+import { LineLink } from "@/app/_components/line-link";
 import { getTranslations } from 'next-intl/server';
 import { useTranslations } from "next-intl";
 import { RevealHeading } from "@/app/_components/reveal-heading";
@@ -29,6 +30,7 @@ export default function ContactPage() {
             <RevealHeading id="contact-heading">{t("help")}<br />{t("start")}</RevealHeading>
             <p>{t("questions")}</p>
             <dl className="contact-details">
+              <div><dt>LINE ID</dt><dd><LineLink /></dd></div>
               <div><dt>{t("phone")}</dt><dd><a href={company.phoneHref}>{company.phone}</a></dd></div>
               <div><dt>{t("email")}</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
               <div><dt>{t("address")}</dt><dd>{business("address")}</dd></div>

@@ -3005,3 +3005,70 @@ main :is(h2, h3) {
     min-width: 32px;
   }
 }
+
+.privacy-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.privacy-trigger:hover { color: var(--day-accent, var(--hero-gold)); }
+html:has(#privacy-policy[open]) { overflow: hidden; }
+#privacy-policy {
+  box-sizing: border-box;
+  width: min(720px, 92vw);
+  max-height: 84dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  color: var(--color-foreground);
+  background: var(--color-card);
+  --policy-pad: clamp(18px, 4vw, 34px);
+}
+#privacy-policy::backdrop { background: rgb(4 8 14 / 68%); }
+.privacy-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px var(--policy-pad);
+  background: var(--color-card);
+  border-bottom: 1px solid var(--color-border);
+}
+.privacy-header h2 { margin: 0; font-size: clamp(19px, 3vw, 25px); line-height: 1.35; }
+.privacy-header button {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-background);
+  color: inherit;
+  font-size: 26px;
+  cursor: pointer;
+}
+.privacy-body {
+  padding: 6px var(--policy-pad) var(--policy-pad);
+  color: var(--color-copy);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.privacy-body h3 { color: var(--color-foreground); margin: 24px 0 8px; }
+.privacy-body ul { padding-inline-start: 1.4em; }
+.privacy-body li::marker { color: var(--day-accent, var(--hero-gold)); }
+.contact-details dd { overflow-wrap: anywhere; }
+
+.footer-columns .privacy-trigger {
+  align-self: flex-start;
+  justify-self: start;
+  color: var(--color-muted-foreground);
+  text-decoration: none;
+}
+.footer-columns .privacy-trigger:hover { color: var(--day-accent, #ffa20b); }

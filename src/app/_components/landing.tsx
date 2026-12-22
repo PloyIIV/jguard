@@ -1,4 +1,4 @@
-import { company } from "./company-info";
+import { PrivacyTrigger } from "./privacy-trigger";
 import { useTranslations } from "next-intl";
 import { RevealHeading } from "./reveal-heading";
 import { BentoFeatures } from "@/components/ui/animated-bento-features";
@@ -135,7 +135,7 @@ export function LandingFeatures() {
         assets: {
           title: t("assets.title"),
           description: t.rich("assets.description", {
-            policy: (text) => <a className="bf-policy" href={company.privacyUrl}>{text}</a>,
+            policy: (text) => <PrivacyTrigger className="bf-policy">{text}</PrivacyTrigger>,
           }),
         },
         flow: { title: t("flow.title"), description: t("flow.description") },

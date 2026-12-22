@@ -84,10 +84,10 @@
     "about": "About us",
     "contactUs": "Contact us",
     "contact": "Contact",
-    "privacy": "Privacy policy"
+    "privacy": "PDPA"
   },
   "Company": {
-    "address": "9/72 Soi Sam Wa 7, Min Buri, Bangkok 10510, Thailand",
+    "address": "52 Soi Ramkhamhaeng 164, Ramkhamhaeng Road, Min Buri Sub-district, Min Buri District, Bangkok 10510",
     "name": "Your Solution Co., Ltd."
   },
   "Faq": {
@@ -114,6 +114,9 @@
     "contactUs": "Contact us"
   },
   "Contact": {
+    "copyLine": "Copy LINE ID {id}",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Please copy manually.",
     "title": "Contact us",
     "intro": "Talk to the JGUARD team about what works best for your organization.",
     "help": "Let us help you",

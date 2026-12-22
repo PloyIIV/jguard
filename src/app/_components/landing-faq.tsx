@@ -1,3 +1,4 @@
+import { PrivacyTrigger } from "./privacy-trigger";
 import { useTranslations } from "next-intl";
 import { RevealHeading } from "./reveal-heading";
 import { Link } from "@/i18n/navigation";
@@ -31,8 +32,8 @@ export function LandingFaq() {
             </summary>
             <p>
               {t.rich(`${question}.answer`, {
-                policy: (text) => <a href={company.privacyUrl}>{text}</a>,
-                stores: (text) => <a href="#download">{text}</a>,
+                policy: (text) => <PrivacyTrigger>{text}</PrivacyTrigger>,
+                stores: (text) => <a href="#download" target="_blank" rel="noopener noreferrer">{text}</a>,
                 contact: (text) => <Link href="/contact">{text}</Link>,
                 phone: (text) => <a href={company.phoneHref}>{text}</a>,
                 email: (text) => <a href={`mailto:${company.email}`}>{text}</a>,

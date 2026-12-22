@@ -1,0 +1,122 @@
+{
+  "version": "1.0.0",
+  "sections": [
+    {
+      "title": "Personal Data Protection Act",
+      "blocks": [
+        {
+          "text": "Your Solution Co., Ltd. is a company that provides various platforms including JGUARD, JNITI, JCENTER, PMCENTER, and JEAB app. We prioritize the protection of personal data of our users and are committed to maintaining data security to ensure that your information is properly safeguarded. The details are as follows:"
+        }
+      ]
+    },
+    {
+      "title": "Data Storage",
+      "blocks": [
+        {
+          "text": "All your data is stored on Microsoft Azure Cloud, a platform that meets international security standards such as ISO 27001, SOC 2, and GDPR. This ensures that your data is protected against unauthorized access, cyber-attacks, and data leaks. Additionally, there are backup and encryption systems to enhance security."
+        }
+      ]
+    },
+    {
+      "title": "Data Collection",
+      "blocks": [
+        {
+          "text": "We collect necessary information such as:"
+        },
+        {
+          "bullets": [
+            "Personally identifiable information (name, email, phone number, address, date of birth)",
+            "User account information (username, password, account settings, usage history)",
+            "Device and network information (IP Address, device type, usage history, cookies, geolocation if permitted)"
+          ]
+        },
+        {
+          "text": "When you use our services, this information is used to develop and improve the service performance."
+        }
+      ]
+    },
+    {
+      "title": "Data Retention Period",
+      "blocks": [
+        {
+          "text": "Your personal data will be retained for 90 days from the date you stop using our services. After that, your data will be deleted from the system unless there are legal requirements to keep it longer."
+        }
+      ]
+    },
+    {
+      "title": "Use of Data",
+      "blocks": [
+        {
+          "text": "We use the collected data to:"
+        },
+        {
+          "bullets": [
+            "Provide and improve various functions on the platform",
+            "Verify identity and secure accounts",
+            "Enhance user experience",
+            "Analyze usage trends to improve services",
+            "Conduct legal actions or comply with regulations"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Data Security",
+      "blocks": [
+        {
+          "text": "We have measures to protect your personal data by using advanced security systems to prevent unauthorized access. Your data is securely stored and will be deleted when no longer necessary."
+        }
+      ]
+    },
+    {
+      "title": "Your Personal Data is Secure and Protected",
+      "blocks": [
+        {
+          "text": "We will not sell, distribute, share, publish, or transfer your personal data to third parties for commercial benefits without your consent, except when required by law."
+        }
+      ]
+    },
+    {
+      "title": "Authorized Data Access",
+      "blocks": [
+        {
+          "text": "Your data will only be accessed by necessary personnel such as:"
+        },
+        {
+          "bullets": [
+            "Essential administrators such as contractors involved in operations, employers, or authorized persons",
+            "Company customer support team for troubleshooting",
+            "Legal or government agencies if there is a court order or relevant legal requirement"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "User Rights",
+      "blocks": [
+        {
+          "text": "You have the right to access, correct, or request deletion of your personal data, as well as revoke consent for data usage by contacting us through the designated channels."
+        }
+      ]
+    },
+    {
+      "title": "Policy Updates",
+      "blocks": [
+        {
+          "text": "We may update this policy from time to time and will notify you through the application or other channels."
+        },
+        {
+          "text": "If you have any questions about this policy, please contact us at:"
+        },
+        {
+          "bullets": [
+            "LINE ID: @JGUARD",
+            "EMAIL: contact@yoursolution.co.th",
+            "Tel: 063-336-0777",
+            "Address: 52 Soi Ramkhamhaeng 164, Ramkhamhaeng Road, Min Buri Sub-district, Min Buri District, Bangkok 10510"
+          ]
+        }
+      ]
+    }
+  ]
+}

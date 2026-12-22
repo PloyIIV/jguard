@@ -161,7 +161,7 @@ export function LandingHero() {
         </h1>
         <p>{t("description")}</p>
         <div className="landing-hero-actions">
-          <a className="landing-hero-download" href="#download">
+          <a className="landing-hero-download" href="#download" target="_blank" rel="noopener noreferrer">
             {t("download")}
             <svg width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M9 2h6v7h5l-8 8-8-8h5zM2 16h3v3h14v-3h3v6H2z" />

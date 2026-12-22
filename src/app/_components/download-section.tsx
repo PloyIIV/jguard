@@ -64,7 +64,7 @@ export function DownloadSection() {
         <div className="download-store-actions">
           <div className="download-seven-stores">
             {stores.map((store) => (
-              <a key={store.name} href={store.href}><img src={store.image} alt={t(store.alt)} /></a>
+              <a key={store.name} href={store.href} target="_blank" rel="noopener noreferrer"><img src={store.image} alt={t(store.alt)} /></a>
             ))}
           </div>
           <StoreRating />

@@ -1,3 +1,4 @@
+import { PrivacyDialog } from "@/app/_components/privacy-dialog";
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
@@ -36,6 +37,7 @@ export default async function RootLayout({
           <HomeIntro />
           {children}
           <Footer />
+          <PrivacyDialog locale={locale} />
         </NextIntlClientProvider>
       </body>
     </html>

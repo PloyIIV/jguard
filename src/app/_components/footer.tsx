@@ -1,3 +1,4 @@
+import { PrivacyTrigger } from "./privacy-trigger";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { company } from "./company-info";
@@ -25,6 +26,7 @@ export function Footer() {
             <strong>{t("company")}</strong>
             <Link href="/about">{t("about")}</Link>
             <Link href="/contact">{t("contactUs")}</Link>
+            <PrivacyTrigger>{t("privacy")}</PrivacyTrigger>
           </div>
           <div>
             <strong>{t("contact")}</strong>
@@ -35,7 +37,6 @@ export function Footer() {
         </div>
         <div className="site-footer-legal">
           <span>© {company.copyrightYear} {business("name")}</span>
-          <a href={company.privacyUrl}>{t("privacy")}</a>
         </div>
       </div>
     </footer>
