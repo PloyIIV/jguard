@@ -949,10 +949,14 @@ details[open] .plus {
   }
 }
 
+:root {
+  --header-gutter: 9.4%;
+  --header-height: clamp(66px, 4vw, 80px);
+}
 .site-header-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px 32px;
+  box-sizing: border-box;
+  min-height: calc(var(--header-height) - 1px);
+  padding: 10px var(--header-gutter);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -967,6 +971,8 @@ details[open] .plus {
   color: #f4f5f7;
 }
 .site-brand img {
+  width: clamp(40px, 2.7vw, 48px);
+  height: auto;
   border-radius: 10px;
   display: block;
 }
@@ -977,7 +983,8 @@ details[open] .plus {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 32px;
+  gap: 10px 3.8vw;
+  margin-right: 1.6vw;
   align-items: center;
   font-size: 16px;
 }
@@ -986,7 +993,10 @@ details[open] .plus {
   text-decoration: none;
 }
 .site-nav a.active {
-  color: #ffa20b;
+  color: var(--hero-gold);
+  text-decoration: underline;
+  text-underline-offset: 0.7em;
+  text-decoration-thickness: 2px;
 }
 .site-header {
   position: sticky;
@@ -1179,13 +1189,6 @@ html {
   line-height: 1.6;
 }
 @media (max-width: 800px) {
-  .site-header-inner {
-    padding: 14px 20px;
-    gap: 10px;
-  }
-  .site-nav {
-    gap: 8px 20px;
-  }
   .contact-section {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -1195,10 +1198,6 @@ html {
   }
 }
 @media (max-width: 480px) {
-  .site-nav {
-    width: 100%;
-    gap: 8px 16px;
-  }
   .contact-section {
     padding: 16px 20px 80px;
   }
@@ -1297,37 +1296,6 @@ html {
     #14161b 100%
   );
 }
-.landing-page {
-  --home-gutter: 9.4%;
-  --home-header-height: clamp(66px, 4vw, 80px);
-}
-.landing-page .site-header-inner {
-  box-sizing: border-box;
-  max-width: none;
-  min-height: calc(var(--home-header-height) - 1px);
-  padding: 10px var(--home-gutter);
-}
-.landing-page .site-brand img {
-  width: clamp(40px, 2.7vw, 48px);
-  height: auto;
-}
-.landing-page .site-brand strong {
-  font-size: 20px;
-}
-.landing-page .site-nav {
-  gap: 10px 3.8vw;
-  margin-right: 1.6vw;
-  font-size: 16px;
-}
-.landing-page .site-nav a {
-  color: #a9afbd;
-}
-.landing-page .site-nav a.active {
-  color: var(--hero-gold);
-  text-decoration: underline;
-  text-underline-offset: 0.7em;
-  text-decoration-thickness: 2px;
-}
 .landing-hero {
   position: relative;
   isolation: isolate;
@@ -1403,10 +1371,10 @@ html {
 }
 .landing-hero-inner {
   /* Keep the roof and the gate in view as the desktop viewport changes shape. */
-  min-height: clamp(45.6vw, 100svh - var(--home-header-height), 54vw);
+  min-height: clamp(45.6vw, 100svh - var(--header-height), 54vw);
   box-sizing: border-box;
   width: 32.5%;
-  margin-left: var(--home-gutter);
+  margin-left: var(--header-gutter);
   padding-block: 32px calc(32px + 1.2vw);
   display: flex;
   flex-direction: column;
@@ -1828,22 +1796,22 @@ html:not(.dark) .landing-hero-artwork {
   filter: drop-shadow(0 0 3px #fff7df88);
 }
 @media (max-width: 1120px) {
-  .landing-page {
-    --home-gutter: 5%;
+  :root {
+    --header-gutter: 5%;
   }
   .landing-hero-inner {
     width: 37%;
-    min-height: clamp(45.6vw, 100svh - var(--home-header-height), 50vw);
+    min-height: clamp(45.6vw, 100svh - var(--header-height), 50vw);
   }
   .landing-hero-inner p {
     text-wrap: balance;
   }
 }
 @media (max-width: 900px) {
-  .landing-page .site-header-inner {
+  .site-header-inner {
     gap: 8px;
   }
-  .landing-page .site-nav {
+  .site-nav {
     margin: 0;
   }
   .landing-hero-inner {
@@ -1866,19 +1834,9 @@ html:not(.dark) .landing-hero-artwork {
   }
 }
 @media (max-width: 620px) {
-  .landing-page .site-brand img {
+  .site-brand img {
     width: 32px;
     height: 32px;
-  }
-  .landing-page .site-nav {
-    width: 100%;
-    justify-content: space-between;
-    font-size: 16px;
-    gap: 8px;
-    padding-bottom: 6px;
-  }
-  .landing-page .site-nav a.active {
-    text-underline-offset: 0.45em;
   }
   .landing-hero-actions {
     font-size: clamp(14px, 3.8vw, 15px);
@@ -1906,7 +1864,6 @@ html:not(.dark) .landing-hero-artwork {
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  .landing-page .site-nav a:hover,
   .landing-hero-features:hover {
     color: var(--hero-gold);
   }
@@ -2125,7 +2082,7 @@ html:not(.dark) .landing-hero-artwork {
     transform: scale(0.97);
   }
   .site-nav a:hover {
-    color: #ffa20b;
+    color: var(--hero-gold);
   }
 }
 
@@ -2947,7 +2904,7 @@ main :is(h2, h3) {
     gap: 0;
     width: auto;
     margin: 0;
-    padding: 6px var(--home-gutter, 20px) 14px;
+    padding: 6px var(--header-gutter) 14px;
     font-size: 16px;
     background: #14161b;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
