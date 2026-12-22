@@ -227,6 +227,19 @@ export function JcenterOverview() {
   );
 }
 
+function ReportShot({ name, alt }: { name: "visitors" | "patrol" | "attendance" | "leave" | "daily"; alt: string }) {
+  return (
+    <div className="shot" style={{ overflow: "hidden" }}>
+      <img
+        src={`/assets/jcenter-${name}-report.webp`}
+        alt={alt}
+        loading="lazy"
+        style={{ width: "100%", height: "100%", objectFit: "contain" }}
+      />
+    </div>
+  );
+}
+
 export function JcenterFeatures() {
   const t = useTranslations("JCenter");
   return (
@@ -265,22 +278,7 @@ export function JcenterFeatures() {
               gap: "20px",
             }}
           >
-            <div className={"shot"}>
-              <svg
-                className={"ico"}
-                style={{ width: "36px", height: "36px" }}
-                viewBox={"0 0 24 24"}
-                aria-hidden={"true"}
-              >
-                <circle cx={"9"} cy={"8"} r={"3.5"}></circle>
-                <path
-                  d={
-                    "M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .7 3.5 2.6 3.5 5.5"
-                  }
-                ></path>
-              </svg>
-              <span>{t("screenshot")}</span>
-            </div>
+            <ReportShot name="visitors" alt={t("visitors.title")} />
             <div
               style={{ display: "flex", flexDirection: "column", gap: "10px" }}
             >
@@ -310,20 +308,7 @@ export function JcenterFeatures() {
               gap: "20px",
             }}
           >
-            <div className={"shot"}>
-              <svg
-                className={"ico"}
-                style={{ width: "36px", height: "36px" }}
-                viewBox={"0 0 24 24"}
-                aria-hidden={"true"}
-              >
-                <rect x={"3"} y={"3"} width={"7"} height={"7"} rx={"1"}></rect>
-                <rect x={"14"} y={"3"} width={"7"} height={"7"} rx={"1"}></rect>
-                <rect x={"3"} y={"14"} width={"7"} height={"7"} rx={"1"}></rect>
-                <path d={"M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"}></path>
-              </svg>
-              <span>{t("screenshot")}</span>
-            </div>
+            <ReportShot name="patrol" alt={t("patrol.title")} />
             <div
               style={{ display: "flex", flexDirection: "column", gap: "10px" }}
             >
@@ -352,18 +337,37 @@ export function JcenterFeatures() {
               gap: "20px",
             }}
           >
-            <div className={"shot"}>
-              <svg
-                className={"ico"}
-                style={{ width: "36px", height: "36px" }}
-                viewBox={"0 0 24 24"}
-                aria-hidden={"true"}
+            <ReportShot name="daily" alt={t("daily.title")} />
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "10px" }}
+            >
+              <h3
+                style={{
+                  margin: "0",
+                  fontSize: "22px",
+                  lineHeight: "1.4",
+                }}
               >
-                <circle cx={"12"} cy={"12"} r={"9"}></circle>
-                <path d={"M12 7v5l3 2"}></path>
-              </svg>
-              <span>{t("screenshot")}</span>
+                {t("daily.title")}
+              </h3>
+              <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
+                {t("daily.body")}
+              </p>
             </div>
+          </div>
+          <div
+            className={"card"}
+            style={{
+              flex: "1 1 440px",
+              minWidth: "0",
+              padding: "24px",
+              display: "flex",
+              flexDirection: "column-reverse",
+              justifyContent: "space-between",
+              gap: "20px",
+            }}
+          >
+            <ReportShot name="attendance" alt={t("attendance.title")} />
             <div
               style={{ display: "flex", flexDirection: "column", gap: "10px" }}
             >
@@ -388,29 +392,11 @@ export function JcenterFeatures() {
               minWidth: "0",
               padding: "24px",
               display: "flex",
-              flexDirection: "column-reverse",
-              justifyContent: "space-between",
+              flexDirection: "column",
               gap: "20px",
             }}
           >
-            <div className={"shot"}>
-              <svg
-                className={"ico"}
-                style={{ width: "36px", height: "36px" }}
-                viewBox={"0 0 24 24"}
-                aria-hidden={"true"}
-              >
-                <rect
-                  x={"3"}
-                  y={"5"}
-                  width={"18"}
-                  height={"16"}
-                  rx={"2"}
-                ></rect>
-                <path d={"M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"}></path>
-              </svg>
-              <span>{t("screenshot")}</span>
-            </div>
+            <ReportShot name="leave" alt={t("leave.title")} />
             <div
               style={{ display: "flex", flexDirection: "column", gap: "10px" }}
             >
@@ -425,49 +411,6 @@ export function JcenterFeatures() {
               </h3>
               <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
                 {t("leave.body")}
-              </p>
-            </div>
-          </div>
-          <div
-            className={"card"}
-            style={{
-              flex: "1 1 440px",
-              minWidth: "0",
-              padding: "24px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "20px",
-            }}
-          >
-            <div className={"shot"}>
-              <svg
-                className={"ico"}
-                style={{ width: "36px", height: "36px" }}
-                viewBox={"0 0 24 24"}
-                aria-hidden={"true"}
-              >
-                <path
-                  d={
-                    "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"
-                  }
-                ></path>
-              </svg>
-              <span>{t("screenshot")}</span>
-            </div>
-            <div
-              style={{ display: "flex", flexDirection: "column", gap: "10px" }}
-            >
-              <h3
-                style={{
-                  margin: "0",
-                  fontSize: "22px",
-                  lineHeight: "1.4",
-                }}
-              >
-                {t("daily.title")}
-              </h3>
-              <p style={{ margin: "0", color: "var(--color-muted-foreground)", fontSize: "15px" }}>
-                {t("daily.body")}
               </p>
             </div>
           </div>
