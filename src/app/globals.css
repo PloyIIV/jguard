@@ -866,7 +866,7 @@ details[open] .plus {
   flex: none;
 }
 .shot {
-  background: #2a2e39;
+  background: #fff;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   height: 200px;
@@ -1707,7 +1707,6 @@ html:not(.dark) body {
   }
   .shot {
     color: var(--color-muted-foreground);
-    background: var(--color-muted);
     border-color: var(--color-border);
   }
   .shot .ico {
