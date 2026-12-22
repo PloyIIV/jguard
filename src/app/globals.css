@@ -2653,6 +2653,42 @@ html:not(.dark) .landing-hero-artwork {
 .download-store-actions .download-seven-stores {
   margin: 0;
 }
+.hero-feature-group {
+  display: contents;
+}
+@media (min-width: 901px) {
+  .landing-hero-actions {
+    row-gap: 0;
+  }
+  .landing-hero-actions .hero-rating {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 900px) {
+  .landing-hero-actions {
+    width: 100%;
+  }
+  .hero-feature-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .landing-hero-actions .hero-feature-group .landing-hero-features {
+    display: none;
+  }
+  .hero-feature-group .hero-rating {
+    margin-top: 0;
+    flex: none;
+  }
+}
+@media (max-width: 374px) {
+  .hero-feature-group { gap: 6px; }
+  .hero-feature-group .reviewer-stack > span + span,
+  .hero-feature-group .hero-score { margin-left: -13px; }
+  .hero-feature-group .hero-rating-copy { margin-left: 5px; }
+}
 .hero-rating, .reviewer-stack {
   display: flex;
   align-items: center;

@@ -167,16 +167,18 @@ export function LandingHero() {
               <path d="M9 2h6v7h5l-8 8-8-8h5zM2 16h3v3h14v-3h3v6H2z" />
             </svg>
           </a>
-          <a className="landing-hero-features" href="#features">
-            <span className="hero-features-label">
-              {t("features")}
-              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </span>
-          </a>
+          <div className="hero-feature-group">
+            <a className="landing-hero-features" href="#features">
+              <span className="hero-features-label">
+                {t("features")}
+                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </span>
+            </a>
+            <StoreRating compact />
+          </div>
         </div>
-        <StoreRating compact />
       </div>
       <PatrolArtwork />
     </section>
