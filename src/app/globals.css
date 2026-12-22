@@ -2653,6 +2653,44 @@ html:not(.dark) .landing-hero-artwork {
 .download-store-actions .download-seven-stores {
   margin: 0;
 }
+.hero-rating, .reviewer-stack {
+  display: flex;
+  align-items: center;
+}
+.hero-rating {
+  margin-top: 19px;
+  height: 30px;
+  --avatar-size: 30px;
+}
+.hero-rating .testimonial-avatar, .hero-score {
+  box-sizing: border-box;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border: 2px solid var(--color-background);
+  border-radius: 50%;
+}
+.reviewer-stack > span + span, .hero-score {
+  margin-left: -8px;
+}
+.hero-score {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--hero-gold);
+  color: #14161b;
+  font-size: 10.5px;
+  font-weight: 750;
+}
+.hero-rating-copy {
+  display: grid;
+  gap: 1px;
+  margin-left: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14px;
+}
+.hero-rating .download-rating-stars { font-size: 15px; }
+
 .download-rating {
   display: flex;
   flex-wrap: wrap;

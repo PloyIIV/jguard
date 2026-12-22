@@ -1,3 +1,4 @@
+import { StoreRating } from "./download-section";
 import { useTranslations } from "next-intl";
 import type { CSSProperties } from 'react';
 
@@ -175,6 +176,7 @@ export function LandingHero() {
             </span>
           </a>
         </div>
+        <StoreRating compact />
       </div>
       <PatrolArtwork />
     </section>

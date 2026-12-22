@@ -36,15 +36,31 @@ const reviews = [
   },
 ] as const;
 
+function ReviewAvatar({ review }: { review: (typeof reviews)[number] }) {
+  return (
+    <span className="testimonial-avatar" aria-hidden="true">
+          {review.name.slice(0, 1)}
+          <img src={review.avatar} alt="" width={44} height={44} loading="lazy" referrerPolicy="no-referrer" onError={(event) => { event.currentTarget.hidden = true; }} />
+        </span>
+  );
+}
+
+export function ReviewerStack() {
+  return (
+    <span className="reviewer-stack" aria-hidden="true">
+      {[reviews[0], reviews[1], reviews[4]].map(review => (
+        <ReviewAvatar key={review.id} review={review} />
+      ))}
+    </span>
+  );
+}
+
 function ReviewCards() {
   const t = useTranslations("Reviews");
   return reviews.map((review) => (
     <figure className="card testimonial-card" key={review.name}>
       <figcaption>
-        <span className="testimonial-avatar" aria-hidden="true">
-          {review.name.slice(0, 1)}
-          <img src={review.avatar} alt="" width={44} height={44} loading="lazy" referrerPolicy="no-referrer" onError={(event) => { event.currentTarget.hidden = true; }} />
-        </span>
+        <ReviewAvatar review={review} />
         <div>
           <strong>{review.name}</strong>
           <span>{t(`${review.id}.date`)} · Google Play</span>
